@@ -1,6 +1,10 @@
-const C="sgtrip-v4";
+const C="sgtrip-v5";
 self.addEventListener("install",e=>{self.skipWaiting()});
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+  const names=await caches.keys();
+  await Promise.all(names.filter(name=>name.startsWith("sgtrip-")&&name!==C).map(name=>caches.delete(name)));
+  await self.clients.claim();
+})()));
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET"||u.origin!==location.origin)return; // never touch GitHub API calls

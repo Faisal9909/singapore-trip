@@ -1064,10 +1064,37 @@ $("#credlist").innerHTML=Object.keys(CRED).map(k=>`<li><a href="${CRED[k][0]}" t
 const SYNC_TXT={local:"عرض فقط",sync:"يحفظ…",ok:"محفوظ",pend:"بانتظار الحفظ",err:"بدون نت · محفوظ بالجوال"};
 function setSync(s){syncState=s;const d=$("#dot");d.className="dot "+s;$("#status").title=SYNC_TXT[s]||""}
 function gate(msg,form){$("#gate").hidden=false;$("#gstatus").innerHTML=msg;$("#pwform").hidden=form!=="pw";$("#meform").hidden=form!=="me"}
-async function vaultCfg(){const h=await (await fetch("vault.html",{cache:"no-store"})).text();
-  return {msg:h.match(/"staticryptEncryptedMsgUniqueVariableName":"([0-9a-f]+)"/)[1],salt:h.match(/"staticryptSaltUniqueVariableName":"([0-9a-f]+)"/)[1]}}
-async function tryUnlock(hashed,cfg){const r=await SC.decode(cfg.msg,hashed,cfg.salt);if(!r.success)return false;
-  const g=k=>(r.decoded.match(new RegExp(k+':"([^"]+)"'))||[])[1];GH={owner:g("owner"),repo:g("repo"),token:g("token")};return !!GH.token}
+async function vaultCfg(){
+  const parse=h=>{
+    const m1=h&&h.match(/"staticryptEncryptedMsgUniqueVariableName":"([0-9a-f]+)"/);
+    const m2=h&&h.match(/"staticryptSaltUniqueVariableName":"([0-9a-f]+)"/);
+    return m1&&m2?{msg:m1[1],salt:m2[1]}:null;
+  };
+  const cached=lsGet("vcfg",null);
+  if(cached&&cached.msg&&cached.salt){
+    // refresh quietly in background in case vault ever changes
+    fetch("vault.html").then(r=>r.ok?r.text():"").then(h=>{const c=parse(h);if(c)lsSet("vcfg",c)}).catch(()=>{});
+    return cached;
+  }
+  let lastErr;
+  for(const opts of [{cache:"default"},{cache:"no-store"}]){
+    try{
+      const r=await fetch("vault.html",opts);
+      if(!r.ok)throw new Error("vault "+r.status);
+      const c=parse(await r.text());
+      if(c){lsSet("vcfg",c);return c;}
+    }catch(e){lastErr=e}
+  }
+  throw lastErr||new Error("vault unavailable");
+}
+async function tryUnlock(hashed,cfg){
+  try{
+    if(!hashed||!/^[0-9a-f]+$/i.test(hashed)||hashed.length%2)return false;
+    const r=await SC.decode(cfg.msg,hashed,cfg.salt);if(!r.success)return false;
+    const g=k=>(r.decoded.match(new RegExp(k+':"([^"]+)"'))||[])[1];
+    GH={owner:g("owner"),repo:g("repo"),token:g("token")};return !!GH.token;
+  }catch(e){return false}
+}
 const api=()=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${PLAN_FILE}`;
 const hdr=()=>({Authorization:"Bearer "+GH.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
 async function pull(){const r=await fetch(api()+"?t="+Date.now(),{headers:hdr(),cache:"no-store"});
@@ -1085,13 +1112,49 @@ function ready(){const mf=$("#meform");
   setInterval(()=>{if(document.visibilityState==="visible"&&!modalOpen&&!openAdd)sync()},20000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()})}
 setInterval(()=>{if(!modalOpen&&!openAdd)render()},60000); // Phuket clock ticks (today pill, history cut-off)
-(async()=>{setSync("local");render(true);
-  try{const cfg=await vaultCfg();let h=null;try{const exp=localStorage.getItem("staticrypt_expiration");h=localStorage.getItem("staticrypt_passphrase");if(exp&&Date.now()>+exp)h=null}catch(e){}
-    if(h&&await tryUnlock(h,cfg))return ready();
-    gate("عشان تعدّلون، اكتبوا كلمة السر مرة وحدة. هي نفس كلمة سر التطبيق.","pw");const f=$("#pwform");
-    f.onsubmit=async e=>{e.preventDefault();gate("جاري الفتح…","pw");const hp=await SC.cryptoEngine.hashPassword($("#pw").value,cfg.salt);
-      if(await tryUnlock(hp,cfg)){try{localStorage.setItem("staticrypt_passphrase",hp);localStorage.setItem("staticrypt_expiration",String(Date.now()+60*864e5))}catch(e){}f.hidden=true;ready()}else gate("كلمة السر غلط. جربوا مرة ثانية.","pw")}}
-  catch(e){gate("الجدول شغال، بس التعديل ما يشتغل الحين. جربوا بعدين.","")}})();
+let authBusy=false;
+async function initAuth(){
+  if(GH||authBusy)return;
+  authBusy=true;
+  try{
+    const cfg=await vaultCfg();
+    let h=null;
+    try{
+      const exp=localStorage.getItem("staticrypt_expiration");
+      h=localStorage.getItem("staticrypt_passphrase");
+      if(exp&&Date.now()>+exp)h=null;
+    }catch(e){}
+    if(h&&await tryUnlock(h,cfg)){authBusy=false;return ready();}
+    if(h){try{localStorage.removeItem("staticrypt_passphrase")}catch(e){}}
+    gate("عشان تعدّلون، اكتبوا كلمة السر مرة وحدة. هي نفس كلمة سر التطبيق.","pw");
+    const f=$("#pwform");
+    f.onsubmit=async e=>{
+      e.preventDefault();
+      gate("جاري الفتح…","pw");
+      try{
+        const raw=$("#pw").value, trimmed=raw.trim();
+        let hp=await SC.cryptoEngine.hashPassword(raw,cfg.salt);
+        let ok=await tryUnlock(hp,cfg);
+        if(!ok&&trimmed&&trimmed!==raw){
+          hp=await SC.cryptoEngine.hashPassword(trimmed,cfg.salt);
+          ok=await tryUnlock(hp,cfg);
+        }
+        if(ok){
+          try{localStorage.setItem("staticrypt_passphrase",hp);localStorage.setItem("staticrypt_expiration",String(Date.now()+60*864e5))}catch(e){}
+          f.hidden=true;ready();
+        }else gate("كلمة السر غلط. جربوا مرة ثانية.","pw");
+      }catch(err){
+        gate(`صار خطأ وقت الفتح. <button type="button" class="b sm" id="retryauth" style="margin-inline-start:6px">إعادة المحاولة</button>`,"pw");
+      }
+    };
+  }catch(e){
+    gate(`ما قدرنا نتصل بالخادم حالياً لفتح التعديل. <button type="button" class="b sm" id="retryauth" style="margin-inline-start:6px">إعادة المحاولة</button>`,"");
+  }finally{authBusy=false}
+}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="retryauth"){gate("جاري إعادة المحاولة…","");initAuth()}});
+window.addEventListener("online",()=>{if(!GH)initAuth();else sync()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!GH)initAuth()});
+setSync("local");render(true);initAuth();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ---- Light / Dark mode toggle (default Light, saved locally on device) ----
 (()=>{

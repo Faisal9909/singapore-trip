@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رحلتنا · بوكيت</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#0E2A47"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحلتنا"><meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#0E2A47"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحلتنا"><meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap">
 <style>
@@ -24,7 +24,9 @@ header.top{display:flex;align-items:center;gap:12px;padding-top:calc(env(safe-ar
 .brand h1{font-family:var(--display);font-size:1.28rem;font-weight:700;color:var(--navy);margin:0;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .brand p{margin:0;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .testpill{font-family:var(--body);font-size:.7rem;font-weight:700;background:#FFF4E5;color:#B54708;border:1px solid #FEDF89;border-radius:999px;padding:1px 9px;line-height:1.7}
-.status{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--navy);white-space:nowrap;box-shadow:0 1px 3px rgba(14,42,71,.06)}
+.status{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--navy);white-space:nowrap;box-shadow:0 1px 3px rgba(14,42,71,.06)}
+.tbtn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--navy);display:grid;place-items:center;font-size:1.1rem;flex:none;box-shadow:0 1px 3px rgba(14,42,71,.06)}
+.tbtn:active{transform:scale(.94)}
 .dot{width:8px;height:8px;border-radius:50%;background:#98A2B3;flex:none}
 .dot.ok{background:#22C55E}.dot.sync,.dot.pend{background:#F59E0B}.dot.sync{animation:pulse 1s ease-in-out infinite}.dot.err{background:var(--no)}
 @keyframes pulse{50%{opacity:.35}}
@@ -88,7 +90,7 @@ nav.stick .in{max-width:680px;margin:0 auto;padding:8px max(16px,env(safe-area-i
 .ttl{position:absolute;inset-inline:16px;bottom:13px;color:#fff}
 .ttl h3{font-family:var(--display);font-size:1.12rem;font-weight:700;line-height:1.55;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.35);text-wrap:balance}
 .ttl p{margin:1px 0 0;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.9)}
-.bd{background:#FFFFFF;padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.bd{background:var(--card);padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .desc{margin:0;font-size:.95rem;line-height:1.75;color:var(--fg)}
 .meta{margin:8px 0 0;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
 .meta .ok{color:var(--ok);font-weight:700}.meta .no{color:var(--no);font-weight:700}
@@ -174,11 +176,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   .cards{grid-template-columns:1fr 1fr;gap:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- dark mode ---- */
+:root[data-theme="dark"]{
+  --bg:#0B131E;--card:#131F30;--navy:#E6EFFB;--navy2:#24558E;--coral:#F07A52;--teal:#2DD4BF;
+  --ok:#22C55E;--oksoft:rgba(34,197,94,.16);--no:#F87171;--nosoft:rgba(248,113,113,.16);
+  --fg:#F1F5F9;--muted:#94A3B8;--line:#23344C;--soft:#1A293E;--shadow:0 6px 22px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] nav.stick{background:rgba(11,19,30,.9)}
+:root[data-theme="dark"] .gate,:root[data-theme="dark"] form.row input,:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .dp,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .hotel,
+:root[data-theme="dark"] .b,:root[data-theme="dark"] .empty,:root[data-theme="dark"] .rbox,
+:root[data-theme="dark"] .lnk,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .dopt,
+:root[data-theme="dark"] .gbtn{background:var(--card)}
+:root[data-theme="dark"] .seg{background:#162436}
+:root[data-theme="dark"] .seg button[aria-selected=true]{background:#22354E;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .seg button[aria-selected=false] .cnt{background:#243852;color:#CBD5E1}
+:root[data-theme="dark"] .cnt,:root[data-theme="dark"] .dp.sel,:root[data-theme="dark"] .chip.on,
+:root[data-theme="dark"] .b.main.solid,:root[data-theme="dark"] .pbtn,:root[data-theme="dark"] form.row button{background:#23578E;border-color:#23578E;color:#fff}
+:root[data-theme="dark"] .chip.pri{background:linear-gradient(135deg,#1D4E89,#2B6CB0);color:#fff}
+:root[data-theme="dark"] .dp.past{background:#0F1A29}
+:root[data-theme="dark"] .dp.sel .wd{color:#BFDBFE}
+:root[data-theme="dark"] .prog .bar{background:#1E2E44}
+:root[data-theme="dark"] .card{border-color:var(--line)}
+:root[data-theme="dark"] .pill:not(.ok):not(.no):not(.add):not(.near){background:rgba(15,25,40,.88);color:#F1F5F9}
+:root[data-theme="dark"] .gate .gico,:root[data-theme="dark"] .dopt.sel{background:#1D304A}
+:root[data-theme="dark"] .dopt.sel{border-color:#60A5FA;box-shadow:inset 0 0 0 1px #60A5FA}
+:root[data-theme="dark"] .tag{background:rgba(240,122,82,.18);color:#FDBA8C}
+:root[data-theme="dark"] .tag.past{background:#1A293E;color:#94A3B8}
+:root[data-theme="dark"] .warn{background:rgba(245,158,11,.15);color:#FCD34D}
+:root[data-theme="dark"] .diff li em{background:rgba(45,212,191,.15);color:#5EEAD4}
+:root[data-theme="dark"] .calm{background:rgba(34,197,94,.14);color:#4ADE80}
+:root[data-theme="dark"] .grab{background:#334863}
+:root[data-theme="dark"] .addday,:root[data-theme="dark"] .empty{border-color:#334863}
+:root[data-theme="dark"] .toast{background:#1E293B;border:1px solid #334155}
+:root[data-theme="dark"] .b.main:disabled{background:#162233;color:#64748B;border-color:#23344C}
+:root[data-theme="dark"] .pbtn:disabled{background:#23344C;color:#64748B}
 </style>
 </head><body>
 <div class="wrap">
   <header class="top">
     <div class="brand"><h1>رحلتنا · بوكيت <span class="testpill" id="testpill" hidden>وضع تجريبي</span></h1><p id="hsub">من 9 إلى 18 ديسمبر 2026</p></div>
+    <button class="tbtn" id="themebtn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الداكن / الفاتح">🌙</button>
     <div class="status" id="status" title="الحفظ"><span class="dot" id="dot"></span><span id="rem"></span></div>
   </header>
   <div class="gate" id="gate" hidden>
@@ -1054,5 +1093,20 @@ setInterval(()=>{if(!modalOpen&&!openAdd)render()},60000); // Phuket clock ticks
       if(await tryUnlock(hp,cfg)){try{localStorage.setItem("staticrypt_passphrase",hp);localStorage.setItem("staticrypt_expiration",String(Date.now()+60*864e5))}catch(e){}f.hidden=true;ready()}else gate("كلمة السر غلط. جربوا مرة ثانية.","pw")}}
   catch(e){gate("الجدول شغال، بس التعديل ما يشتغل الحين. جربوا بعدين.","")}})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// ---- Light / Dark mode toggle (default Light, saved locally on device) ----
+(()=>{
+  const root=document.documentElement, btn=$("#themebtn"), meta=document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t){
+    const dark=t==="dark";
+    root.dataset.theme=dark?"dark":"light";
+    if(btn){btn.textContent=dark?"☀️":"🌙";btn.title=dark?"الوضع الفاتح":"الوضع الداكن";btn.setAttribute("aria-pressed",String(dark));}
+    if(meta)meta.setAttribute("content",dark?"#0B131E":"#0E2A47");
+  }
+  applyTheme(lsGet("theme","light"));
+  if(btn)btn.addEventListener("click",()=>{
+    const next=root.dataset.theme==="dark"?"light":"dark";
+    lsSet("theme",next); applyTheme(next);
+  });
+})();
 </script>
 </body></html>

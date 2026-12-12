@@ -1,73 +1,424 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>جدول رحلة بوكيت</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B7566"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@700&display=swap">
+<title>رحلتنا · بوكيت</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#0E2A47"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحلتنا"><meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap">
 <style>
-:root{--bg:#FAFAF8;--fg:#1B1F1D;--muted:#6B726E;--line:#E4E6E3;--accent:#0B7566;--soft:#E3F0EC;--card:#FFFFFF;--no:#B4402C;
+:root{--bg:#F3F5F8;--card:#FFFFFF;--navy:#0E2A47;--navy2:#1C4A7A;--coral:#E56A43;--teal:#0E8A78;--ok:#15803D;--oksoft:#DCFCE7;--no:#C0392B;--nosoft:#FDECEC;
+  --fg:#101828;--muted:#526071;--line:#E6EBF1;--soft:#F6F8FB;--shadow:0 4px 18px rgba(14,42,71,.07);
   --display:"Noto Kufi Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme: dark){:root{--bg:#121514;--fg:#E8ECEA;--muted:#9AA39F;--line:#262B29;--accent:#4CC2AE;--soft:#16302A;--card:#1A1F1D;--no:#EE8471;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.9}
+  --padx:max(16px,env(safe-area-inset-left,0px));color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.noscroll{overflow:hidden}
 [hidden]{display:none!important}
-.wrap{max-width:640px;margin:0 auto;padding-block:28px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.5;text-wrap:balance}
-h1{font-size:1.6rem}
-h2{font-size:1.3rem;margin-top:44px;padding-bottom:6px;border-bottom:2px solid var(--fg)}
-h3{font-size:1rem;margin-top:30px;color:var(--accent)}
-h3 small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted)}
-.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.links a{font-size:.85rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 12px;background:var(--card)}
-.gate{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.gate p{margin:0;font-size:.9rem}
-form.row{display:flex;gap:8px;flex-wrap:wrap}
-form.row input{font:inherit;font-size:.95rem;flex:1;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-form.row button,.addbtn{font:inherit;font-size:.9rem;font-weight:600;padding:6px 14px;border-radius:8px;border:0;background:var(--accent);color:var(--card);cursor:pointer}
-ul{margin:10px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:12px;list-style:disc}
-li::marker{color:var(--accent)}
-li b{font-weight:600}
-li .tm{display:block;font-size:.85rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.4}
-li span.d{display:block;color:var(--muted);font-size:.95rem}
-li .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:2px}
-li .act button{font:inherit;font-size:.8rem;background:none;border:0;padding:0;color:var(--no);cursor:pointer;text-decoration:underline}
-li.off b,li.off span.d{text-decoration:line-through;opacity:.55}
-li.off .act button{color:var(--accent)}
-li.added::marker{color:var(--no)}
-.addbtn{background:none;color:var(--accent);border:1px dashed var(--accent);margin-top:12px;font-weight:600}
-form.add{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-form.add input{font:inherit;font-size:.95rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-form.add .btns{display:flex;gap:8px}
-form.add .btns button{font:inherit;font-size:.9rem;font-weight:600;padding:6px 14px;border-radius:8px;border:0;cursor:pointer;background:var(--accent);color:var(--card)}
-form.add .btns button.cancel{background:none;color:var(--muted);border:1px solid var(--line)}
-li img.ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-top:8px;background:var(--line)}
-li.off img.ph{opacity:.35;filter:grayscale(1)}
-.mapbox{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.mapbox svg{display:block;width:100%;height:auto}
-.pinno{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#13201B;color:#fff;font-size:.75rem;font-weight:700;margin-left:6px;vertical-align:2px;font-variant-numeric:tabular-nums}
-li.off .pinno{background:var(--muted)}
-details.cred{margin-top:48px;font-size:.85rem;color:var(--muted)}
-details.cred ul{gap:2px;list-style:none;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding-left:var(--padx);padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.wrap{padding-bottom:110px}
+/* ---- header ---- */
+header.top{display:flex;align-items:center;gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:12px}
+.brand{flex:1;min-width:0}
+.brand h1{font-family:var(--display);font-size:1.28rem;font-weight:700;color:var(--navy);margin:0;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand p{margin:0;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.testpill{font-family:var(--body);font-size:.7rem;font-weight:700;background:#FFF4E5;color:#B54708;border:1px solid #FEDF89;border-radius:999px;padding:1px 9px;line-height:1.7}
+.status{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--navy);white-space:nowrap;box-shadow:0 1px 3px rgba(14,42,71,.06)}
+.dot{width:8px;height:8px;border-radius:50%;background:#98A2B3;flex:none}
+.dot.ok{background:#22C55E}.dot.sync,.dot.pend{background:#F59E0B}.dot.sync{animation:pulse 1s ease-in-out infinite}.dot.err{background:var(--no)}
+@keyframes pulse{50%{opacity:.35}}
+/* ---- gate ---- */
+.gate{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.gate .gt{display:flex;gap:10px;align-items:flex-start}
+.gate .gico{width:36px;height:36px;border-radius:12px;background:#EEF3F9;display:grid;place-items:center;flex:none;font-size:1.05rem}
+.gate p{margin:0;font-size:.92rem;line-height:1.6;padding-top:6px}
+form.row{display:flex;gap:8px}
+form.row input,.field input{font:inherit;font-size:1rem;min-height:46px;flex:1;min-width:0;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--fg)}
+form.row input:focus,.field input:focus{outline:none;border-color:var(--navy)}
+form.row button{min-height:46px;padding:0 20px;border-radius:13px;border:0;background:var(--navy);color:#fff;font-weight:700}
+/* ---- sticky nav ---- */
+nav.stick{position:sticky;top:0;z-index:20;background:rgba(243,245,248,.9);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.stick.scrolled{border-bottom-color:var(--line)}
+nav.stick .in{max-width:680px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 10px var(--padx)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E6EBF1;border-radius:14px;padding:4px}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;font-size:.93rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,color .15s}
+.seg button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.12)}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:21px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.seg button[aria-selected=false] .cnt{background:#C4CEDB;color:var(--navy)}
+.cnt.hot{background:var(--coral)!important;color:#fff!important}
+.strip,.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:12px 2px 2px;margin:0 -2px;scroll-padding-inline:16px}
+.strip::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.dp{flex:0 0 auto;min-width:66px;min-height:62px;border-radius:16px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:6px 10px 8px;line-height:1.25;transition:background .15s,border-color .15s}
+.dp .wd{font-size:.72rem;color:var(--muted);font-weight:600}
+.dp .dn{font-family:var(--display);font-size:1.18rem;font-weight:700;color:var(--fg)}
+.dp .bg{position:absolute;top:-6px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+.dp .bg.ok{background:var(--ok)}
+.dp.past{background:#F8FAFC}.dp.past .bg:not(.ok){background:#98A2B3}
+.dp.today::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.dp.sel{background:var(--navy);border-color:var(--navy)}.dp.sel .wd{color:#B9C8DA}.dp.sel .dn{color:#fff}.dp.sel.today::after{background:#FDBA8C}
+.chips{padding-top:12px}
+.chip{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.86rem;color:var(--navy);text-decoration:none;white-space:nowrap}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.pri{background:linear-gradient(135deg,var(--navy),var(--navy2));border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,42,71,.18)}
+.chip.dis{opacity:.45;pointer-events:none}
+/* ---- day head ---- */
+.dhead{padding:18px 0 14px;display:flex;flex-direction:column;gap:12px}
+.dtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dtitle h2{font-family:var(--display);font-size:1.22rem;color:var(--navy);margin:0;line-height:1.5;display:flex;align-items:center;gap:8px}
+.tag{font-family:var(--body);font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px;background:#FFF1EB;color:#B4441F}
+.tag.past{background:#EEF1F5;color:var(--muted)}
+.hotel{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--muted);font-weight:600}
+.prog{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);font-weight:600}
+.prog .bar{flex:1;height:6px;border-radius:99px;background:#E3E8EF;overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--ok))}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .trow{grid-column:1/-1;display:flex;gap:8px}.tools .trow .pri{flex:1}.tools .chip{justify-content:center}
+.note{font-size:.8rem;color:var(--muted);margin:-4px 0 0}
+/* ---- cards ---- */
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(14,42,71,.05);display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#0E2A47,#0E8A78)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .fbico{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:18%;font-size:3.4rem;opacity:.9;filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))}
+.ph .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,42,71,.12) 0%,rgba(14,42,71,.18) 38%,rgba(9,20,34,.86) 100%)}
+.tags{position:absolute;top:12px;inset-inline:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy);font-size:.78rem;font-weight:700;box-shadow:0 2px 8px rgba(9,20,34,.12);white-space:nowrap}
+.pill.t{direction:ltr;font-variant-numeric:tabular-nums}
+.pill.ok{background:var(--ok);color:#fff}.pill.no{background:var(--no);color:#fff}.pill.add{background:var(--coral);color:#fff}.pill.near{background:var(--teal);color:#fff}
+.ttl{position:absolute;inset-inline:16px;bottom:13px;color:#fff}
+.ttl h3{font-family:var(--display);font-size:1.12rem;font-weight:700;line-height:1.55;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.35);text-wrap:balance}
+.ttl p{margin:1px 0 0;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.9)}
+.bd{background:#FFFFFF;padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.desc{margin:0;font-size:.95rem;line-height:1.75;color:var(--fg)}
+.meta{margin:8px 0 0;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
+.meta .ok{color:var(--ok);font-weight:700}.meta .no{color:var(--no);font-weight:700}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.b{min-height:44px;border-radius:14px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1.5px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.b:active{transform:scale(.97)}
+.b.main{flex:1;border-color:var(--teal);color:var(--teal)}
+.b.main.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.main.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+.b.main:disabled{border-color:var(--line);color:#98A2B3;background:var(--soft)}
+.b.more{width:48px;padding:0;font-size:1.35rem;letter-spacing:1px;line-height:1}
+.card.done .ph img{filter:saturate(.8)}
+.card.off{opacity:.92}.card.off .ph img{filter:grayscale(1);opacity:.55}.card.off .ttl h3{text-decoration:line-through;text-decoration-thickness:2px}
+.card.off .desc{color:var(--muted)}
+.empty{background:#fff;border:1.5px dashed #CDD6E1;border-radius:20px;padding:26px 18px;text-align:center;color:var(--muted)}
+.empty .ei{font-size:2rem}.empty b{display:block;color:var(--navy);font-family:var(--display);margin:6px 0 2px}
+.empty p{margin:0 0 12px;font-size:.9rem}
+.addday{width:100%;min-height:52px;margin-top:16px;border:1.5px dashed #9FB0C4;border-radius:16px;background:transparent;color:var(--navy);font-weight:700;font-size:.95rem}
+/* ---- suggestions ---- */
+.shead{padding:18px 0 14px}
+.shead h2{font-family:var(--display);font-size:1.2rem;color:var(--navy);margin:0}
+.shead p{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
+.rbox{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
+.rbox h3{font-family:var(--display);font-size:.95rem;color:var(--navy);margin:0 0 4px}
+.rrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rrow:first-of-type{border-top:0}
+.rrow img,.thumb{width:64px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#E6EBF1;display:grid;place-items:center;font-size:1.3rem}
+.rrow div{flex:1;min-width:0;line-height:1.45}.rrow b{display:block;font-size:.9rem}.rrow small{color:var(--muted);font-size:.78rem}
+.b.sm{min-height:44px;font-size:.82rem;padding:0 12px}
+/* ---- footer ---- */
+.foot{margin-top:34px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:700;font-size:.88rem}
+details.cred{font-size:.8rem;color:var(--muted);width:100%}
+details.cred summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+details.cred ul{list-style:none;padding:0;margin:4px 0;display:flex;flex-direction:column;gap:2px}
 details.cred a{color:var(--muted)}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- sheet ---- */
+.sw{position:fixed;inset:0;z-index:50}
+.sw .bk{position:absolute;inset:0;background:rgba(9,20,34,.48);opacity:0;transition:opacity .25s}
+.sheet{position:absolute;bottom:0;left:0;right:0;margin:0 auto;max-width:640px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:24px 24px 0 0;padding:6px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.85,.25,1);box-shadow:0 -10px 40px rgba(9,20,34,.18)}
+.sw.open .bk{opacity:1}.sw.open .sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:#D0D7E2;margin:6px auto 12px}
+.sh-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sh-head .thumb{width:56px;height:56px;border-radius:14px}
+.sheet h4{font-family:var(--display);font-size:1.06rem;color:var(--navy);margin:0;line-height:1.5}
+.sh-sub{margin:0;font-size:.84rem;color:var(--muted);line-height:1.5}
+.rb{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;border:0;background:var(--soft);border-radius:14px;padding:0 16px;font-weight:600;font-size:.96rem;color:var(--fg);margin-top:8px;text-align:start;text-decoration:none}
+.rb .ic{width:26px;text-align:center;font-size:1.1rem}
+.rb.danger{background:var(--nosoft);color:var(--no)}.rb.good{background:var(--oksoft);color:var(--ok)}
+.lab{font-size:.82rem;font-weight:700;color:var(--muted);margin:16px 0 8px;display:block}
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.dopt{border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;text-align:start;min-height:58px;display:flex;flex-direction:column;justify-content:center;line-height:1.4}
+.dopt b{font-size:.9rem;color:var(--fg)}.dopt small{font-size:.74rem;color:var(--muted)}
+.dopt.sel{border-color:var(--navy);background:#EEF3F9;box-shadow:inset 0 0 0 1px var(--navy)}
+.dopt.past{opacity:.55}
+.dopt .w{color:#B4441F}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.field span{font-size:.82rem;font-weight:700;color:var(--muted)}
+.field input[type=time]{direction:ltr;text-align:right;max-width:180px}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF7E6;color:#8A4B08;font-size:.84rem;line-height:1.55}
+.btnrow{display:flex;gap:8px;margin-top:18px}
+.pbtn{flex:1;min-height:52px;border-radius:15px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:1rem}
+.pbtn:disabled{background:#C4CEDB}
+.gbtn{min-height:52px;border-radius:15px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:.95rem;padding:0 18px}
+.gbtn.full{width:100%;margin-top:8px}
+.seg.sm{margin-top:14px}.seg.sm button{flex-direction:column;gap:0;font-size:.86rem;min-height:52px;line-height:1.35;padding:6px}.seg.sm button small{font-weight:500;font-size:.72rem;opacity:.85}
+.ck{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.88rem;font-weight:600;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.diff{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.diff li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.diff li .thumb{width:48px;height:48px;border-radius:11px}
+.diff li div{flex:1;min-width:0;line-height:1.5}.diff li b{font-size:.9rem;display:block}.diff li span{font-size:.8rem;color:var(--muted)}
+.diff li em{font-style:normal;font-size:.7rem;font-weight:700;background:#E7F5F2;color:var(--teal);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.calm{margin:16px 0 0;padding:18px;border-radius:16px;background:#F0FAF6;color:var(--ok);text-align:center;font-weight:700}
+/* ---- toast ---- */
+.toast{visibility:hidden;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;max-width:480px;margin:0 auto;background:#101828;color:#fff;border-radius:15px;padding:10px 16px;min-height:50px;display:flex;align-items:center;gap:12px;font-size:.9rem;box-shadow:0 10px 30px rgba(9,20,34,.3);transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.85,.25,1)}
+.toast.show{transform:none;visibility:visible}
+.toast span{flex:1;line-height:1.5}
+.toast button{border:0;background:none;color:#7DD3FC;font-weight:700;min-height:40px;padding:0 4px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
+@media (min-width:900px){
+  .wrap,nav.stick .in{max-width:1000px}
+  .cards{grid-template-columns:1fr 1fr;gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head><body>
 <div class="wrap">
-  <h1>جدول رحلة بوكيت</h1>
-  <p class="sub">من 9 إلى 18 ديسمبر 2026.</p>
-  <p class="sub">آخر تحديث <time datetime="2026-12-09T23:29+07:00">الأربعاء، 9 ديسمبر 2026، الساعة 23:29 بتوقيت بوكيت</time></p>
-  <div class="links"><a href="phuket.html">جدول بوكيت المفصل</a></div>
-  <div class="gate" id="gate">
-    <p id="gstatus">تقدرين تلغين أي فعالية، أو تضيفين فعالية لأي يوم. جاري التحميل…</p>
-    <form class="row" id="pwform" hidden><input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر"><button>فتح</button></form>
-    <form class="row" id="meform" hidden><input id="mename" maxlength="20" placeholder="وش اسمك؟"><button>حفظ</button></form>
+  <header class="top">
+    <div class="brand"><h1>رحلتنا · بوكيت <span class="testpill" id="testpill" hidden>وضع تجريبي</span></h1><p id="hsub">من 9 إلى 18 ديسمبر 2026</p></div>
+    <div class="status" id="status" title="الحفظ"><span class="dot" id="dot"></span><span id="rem"></span></div>
+  </header>
+  <div class="gate" id="gate" hidden>
+    <div class="gt"><span class="gico">🔐</span><p id="gstatus">جاري التحميل…</p></div>
+    <form class="row" id="pwform" hidden><input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر"><button>فتح</button></form>
+    <form class="row" id="meform" hidden><input id="mename" maxlength="20" placeholder="وش اسمك؟" aria-label="الاسم"><button>حفظ</button></form>
   </div>
-  <div id="trips"></div>
-  <details class="cred"><summary>مصادر الصور والخرائط</summary><ul id="credlist"></ul><p>الصور من Wikimedia Commons بتراخيصها المذكورة. الخرائط من OpenStreetMap.</p></details>
 </div>
+<nav class="stick" id="nav"><div class="in"><div class="seg" role="tablist" id="tabs"></div><div id="subnav"></div></div></nav>
+<main class="wrap" id="main">
+  <section id="planv"><div id="dayhead"></div><div class="cards" id="cards"></div><div id="dayfoot"></div></section>
+  <section id="sugv" hidden><div id="sughead"></div><div id="restore"></div><div class="cards" id="sugcards"></div></section>
+  <footer class="foot">
+    <a class="lnk" href="phuket.html">📖 جدول بوكيت المفصل</a>
+    <details class="cred"><summary>مصادر الصور والخرائط</summary><ul id="credlist"></ul><p>صور Wikimedia Commons بتراخيصها المذكورة، وباقي الصور للأماكن نفسها للاستخدام الشخصي في الرحلة. الخرائط والمسارات من Google Maps.</p></details>
+  </footer>
+</main>
+<div class="sw" id="sw" hidden><div class="bk" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="خيارات"><div class="grab"></div><div id="sheetbody"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const MEDIA={"trips":[{"name":"بوكيت","days":[{"t":"الأربعاء 9 ديسمبر","s":"فندق ترايب في باتونغ","items":[{"id":"t1d0i0","n":"شاطئ باتونغ ومول جنك سيلون","d":"نتمشى بالليل أول ما نوصل.","img":"act/pk_patongwalk.jpg","p":"jungceylon","tm":"21:15"},{"id":"t1d0i1","n":"مطعم تشكن آند تشل","d":"نتعشى برجر دجاج حلال.","tm":"21:45"}],"id":"t1d0","maps":["pd1"],"home":null},{"t":"الخميس 10 ديسمبر","s":"فندق ترايب في باتونغ","items":[{"id":"t1d1i0","n":"عربات اللوج في هانومان وورلد","d":"ننزل بمسار طوله 1200 متر وسط الغابة.","p":"hanuman","tm":"10:00"},{"id":"t1d1i1","n":"الدبابات في هانومان وورلد","d":"نسوق دبابات بين الطين والغابة.","p":"hanuman","tm":"11:00"},{"id":"t1d1i2","n":"مطعم ثري مونكيز في هانومان وورلد","d":"نتغدى في جلسات خشب بين الأشجار.","p":"hanuman","tm":"12:30"},{"id":"t1d1-patong-afternoon","n":"تمشية على شاطئ باتونغ","d":"بعد الراحة في الفندق، نتمشى على الشاطئ قبل عشاء ليالي بيروت.","p":"patong","tm":"16:30"},{"id":"t1d1i3","n":"مطعم ليالي بيروت على شاطئ باتونغ","d":"نتعشى لبناني ونشوف عرض النار.","p":"beirut","tm":"19:30"}],"id":"t1d1","maps":["pd2"],"home":"tribe"},{"t":"الجمعة 11 ديسمبر","s":"فندق ترايب في باتونغ","items":[{"id":"t1d2i1","n":"شاطئ كارون","d":"نسبح ونجلس على البحر.","img":"act/pk_karonbeach.jpg","p":"karonbeach","tm":"14:30"},{"id":"t1d2i2","n":"كافيه ذا كميون","d":"نشرب قهوة ونجرب التيراميسو فوق الصخور.","p":"karonbeach","tm":"16:00"},{"id":"t1d2i3","n":"إطلالة كارون","d":"نشوف ثلاث شواطئ من نقطة وحدة.","img":"act/pk_karonview.jpg","p":"karonview","tm":"17:00"},{"id":"t1d2i4","n":"مطعم تري باي كلوب هاوس","d":"نوصل قبل الغروب المتوقع قرابة 18:10، ونتعشى على التلة.","p":"treebay","tm":"17:30"}],"id":"t1d2","maps":["pd3"],"home":"tribe"},{"t":"السبت 12 ديسمبر","s":"فندق ترايب في باتونغ","items":[{"id":"t1d3i0","n":"جزر في في وخليج مايا باي","d":"رحلة يوم كامل بالسبيد بوت بين الجزر، وسنوركل.","img":"act/pk_phiphi.jpg","p":"phiphi","tm":"8:00"},{"id":"t1d3i1","n":"مطعم اليمن السعيد","d":"نتعشى مندي.","tm":"19:30"},{"id":"t1d3i2","n":"سوق ناكا الليلي","d":"أكل شارع وملابس وهدايا.","p":"naka","tm":"21:00"}],"id":"t1d3","maps":["pd4"],"home":"tribe"},{"t":"الأحد 13 ديسمبر","s":"فندق ترايب في باتونغ","items":[{"id":"t1d4i0","n":"مول سنترال بوكيت","d":"نتسوق في أكبر مول في بوكيت.","img":"act/pk_central.jpg","p":"central","tm":"10:30"},{"id":"t1d4i1","n":"مطعم إيفي التركي في المدينة القديمة","d":"نتغدى تركي حلال.","p":"oldtown","tm":"13:00"},{"id":"t1d4i2","n":"المدينة القديمة في بوكيت","d":"نتمشى بين البيوت الملونة والكافيهات، ونصور.","img":"act/pk_oldtown.jpg","p":"oldtown","tm":"14:00"},{"id":"t1d4i3","n":"محل بوكيتيك","d":"نجرب الفرنش توست المشهور.","p":"oldtown","tm":"15:00"},{"id":"t1d4i4","n":"سوق الأحد في شارع ثالانغ","d":"نتمشى في السوق مع الغروب ونشتري هدايا.","p":"oldtown","tm":"16:30"},{"id":"t1d4i5","n":"مطعم سنتريكو المكسيكي","d":"نتعشى مكسيكي حلال.","tm":"19:00"}],"id":"t1d4","maps":["pd5"],"home":"tribe"},{"t":"الاثنين 14 ديسمبر","s":"ننتقل لفندق ويندهام في كاليم","items":[{"id":"t1d5i0","n":"مسبح فندق ترايب","d":"نرتاح قبل ما نطلع من الفندق.","p":"tribe","tm":"9:00"},{"id":"t1d5i1","n":"مطعم نكهة وبهار في باتونغ","d":"نتغدى كويتي.","p":"patong","tm":"13:00"},{"id":"t1d5i2","n":"كرنفال ماجيك في كامالا","d":"نشوف عروض الأنوار والمسرح الكبير بالليل، ونتعشى هناك.","p":"carnival","tm":"17:30"}],"id":"t1d5","maps":["pd6"],"home":"tribe"},{"t":"الثلاثاء 15 ديسمبر","s":"فندق ويندهام في كاليم","items":[{"id":"t1d6i0","n":"مسبح فندق ويندهام","d":"نرتاح الصبح والفندق يطل على البحر.","p":"wyndham","tm":"9:00"},{"id":"t1d6i1","n":"مطعم مروش","d":"نتغدى لبناني حلال.","tm":"13:00"},{"id":"t1d6i2","n":"شاطئ كامالا","d":"نسبح ونجلس، ونركب خيل على الشاطئ قبل الغروب إذا حبينا.","img":"act/pk_kamala.jpg","p":"kamala","tm":"15:30"},{"id":"t1d6i3","n":"مطعم الطربوش في باتونغ","d":"نتعشى لبناني حلال.","p":"patong","tm":"19:00"}],"id":"t1d6","maps":["pd7"],"home":"wyndham"},{"t":"الأربعاء 16 ديسمبر","s":"ننتقل لفندق راديسون في ماي خاو","items":[{"id":"t1d7i0","n":"منتجع راديسون بلو ماي خاو","d":"نتغدى ونرتاح في المسبح.","p":"radisson","tm":"13:00"},{"id":"t1d7i1","n":"شاطئ ماي خاو","d":"نشوف الغروب والطيارات تنزل فوق الشاطئ.","img":"act/pk_maikhao.jpg","p":"maikhao","tm":"17:30"}],"id":"t1d7","maps":["pd8"],"home":"wyndham"},{"t":"الخميس 17 ديسمبر","s":"فندق راديسون في ماي خاو","items":[{"id":"t1d8i0","n":"إطلالة سامت نانغشي","d":"نطلع الساعة 5 الصبح ونشوف الشروق على خليج فانغ نغا، ونفطر هناك.","img":"act/pk_samet.jpg","p":"samet","tm":"6:00"},{"id":"t1d8i1","n":"منتجع راديسون بلو ماي خاو","d":"نرتاح بقية اليوم في المنتجع والبحر.","p":"radisson","tm":"11:00"},{"id":"t1d7i2","n":"شاطئ ناي يانغ وعشاء اختياري","d":"بعد الراحة، نتمشى على الشاطئ ونقدر نتعشى في المنطقة.","img":"act/pk_naiyang.jpg","p":"naiyang","tm":"16:00"}],"id":"t1d8","maps":["pd9","pd8"],"home":"radisson"},{"t":"الجمعة 18 ديسمبر","s":"","items":[{"id":"t1d9i0","n":"جلسة اختيارية على شاطئ ماي خاو","d":"آخر جلسة على البحر بعد الفطور.","img":"act/pk_maikhao.jpg","p":"maikhao","tm":"9:30"},{"id":"t1d9i1","n":"مطار بوكيت","d":"نطير لجدة الساعة 3:30 العصر.","p":"airport","tm":"12:00"}],"id":"t1d9","maps":["pd10"],"home":"radisson"}]}],"places":{"t1":{"airport":["مطار بوكيت",8.1132,98.3169],"tribe":["TRIBE باتونغ",7.893,98.301],"patong":["وسط باتونغ",7.896,98.297],"jungceylon":["Jungceylon",7.8913,98.2989],"beirut":["ليالي بيروت",7.9003,98.2962],"phiphi":["Maya Bay و Phi Phi",7.678,98.766],"hanuman":["Hanuman World",7.879,98.33],"jamesbond":["جزيرة جيمس بوند",8.2747,98.5011],"naka":["سوق Naka",7.859,98.364],"oldtown":["Old Town وسوق الأحد",7.8846,98.3875],"central":["Central Phuket",7.8915,98.368],"elephant":["محمية الفيلة",8.03,98.408],"wyndham":["Wyndham كاليم",7.91,98.297],"carnival":["Carnival Magic",7.956,98.287],"karonview":["Karon Viewpoint",7.7967,98.3053],"kata":["شاطئ Kata",7.82,98.2985],"promthep":["Promthep Cape",7.762,98.305],"rawai":["سوق السمك Rawai",7.776,98.328],"andamanda":["Andamanda",7.918,98.356],"radisson":["Radisson ماي خاو",8.14,98.296],"maikhao":["شاطئ Mai Khao",8.11,98.303],"naiyang":["شاطئ Nai Yang",8.088,98.296],"thaplamu":["رصيف Thap Lamu",8.578,98.228],"similan":["جزر Similan",8.655,97.645],"karonbeach":["شاطئ Karon",7.846,98.2945],"treebay":["Tree Bay",7.8,98.304],"kamala":["شاطئ Kamala",7.952,98.281],"samet":["Samet Nangshe",8.238,98.456]}},"mm":{"pd1":{"z":11,"x0":404815.26,"y0":250071.78,"w":1000,"h":760},"pd2":{"z":15,"x0":6484665.27,"y0":4009528.07,"w":1000,"h":700},"pd3":{"z":13,"x0":1620659.37,"y0":1002332.96,"w":1000,"h":800},"pd4":{"z":11,"x0":405143.81,"y0":250420.47,"w":1000,"h":700},"pd5":{"z":13,"x0":1620972.78,"y0":1002154.52,"w":1000,"h":640},"pd6":{"z":13,"x0":1620680.05,"y0":1001884.55,"w":1000,"h":760},"pd7":{"z":13,"x0":1620650.92,"y0":1001887.49,"w":1000,"h":760},"pd8":{"z":11,"x0":404803.02,"y0":250018.32,"w":1000,"h":800},"pd9":{"z":12,"x0":810328.87,"y0":500004.18,"w":1000,"h":700},"pd10":{"z":14,"x0":3242005.16,"y0":2001850.01,"w":1000,"h":640}},"md":{"pd1":["airport","tribe","jungceylon"],"pd2":["tribe","hanuman","patong","beirut"],"pd3":["tribe","karonbeach","karonview","treebay"],"pd4":["tribe","phiphi","naka"],"pd5":["tribe","central","oldtown"],"pd6":["tribe","wyndham","patong","carnival"],"pd7":["wyndham","kamala","patong"],"pd8":["wyndham","radisson","maikhao","naiyang"],"pd9":["radisson","samet"],"pd10":["radisson","maikhao","airport"]},"cred":{"pk_phiphi":{"page":"https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG","author":"Diego Delso","license":"CC BY-SA 3.0"},"pk_oldtown":{"page":"https://commons.wikimedia.org/wiki/File:Thalang_Road_1.jpg","author":"Slleong","license":"CC0"},"pk_karonview":{"page":"https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg","author":"Bennypc","license":"CC BY-SA 4.0"},"pk_maikhao":{"page":"https://commons.wikimedia.org/wiki/File:Mai_Khao_Banner.jpg","author":"Ben Reeves from Phuket, Thailand","license":"CC BY 2.0"},"pk_naiyang":{"page":"https://commons.wikimedia.org/wiki/File:Nai_Yang_Beach_(43).jpg","author":"Wolfgang Holzem","license":"CC BY-SA 4.0"},"pk_patongwalk":{"page":"https://commons.wikimedia.org/wiki/File:Jungceylon_Patong_Thajsko_2018_2.jpg","author":"Karelj","license":"CC BY-SA 4.0"},"pk_central":{"page":"https://commons.wikimedia.org/wiki/File:Central_Phuket_shopping_mall.jpg","author":"Deepak-nsk","license":"CC0"},"pk_karonbeach":{"page":"https://commons.wikimedia.org/wiki/File:Sunset_at_Karon_Beach,_Phuket,_Thailand_2.JPG","author":"Pather alexiy","license":"CC BY-SA 3.0"},"pk_kamala":{"page":"https://commons.wikimedia.org/wiki/File:Kamala_beach.jpg","author":"govertvissers","license":"CC BY-SA 3.0"},"pk_samet":{"page":"https://commons.wikimedia.org/wiki/File:Samet_Nangshe.jpg","author":"Kamol2523","license":"CC BY-SA 4.0"}}}, TRIPS=MEDIA.trips;
+"use strict";
+const QS=new URLSearchParams(location.search);
+const TEST=QS.has("test");
+const PLAN_FILE=TEST?"plan-test.json":"plan.json";
+const NOW_OVR=(()=>{const s=QS.get("now");return s&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s)?s:null})();
+const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const PLACES={airport:["مطار بوكيت",8.1132,98.3169],tribe:["TRIBE باتونغ",7.893,98.301],patong:["وسط باتونغ",7.896,98.297],jungceylon:["Jungceylon",7.8913,98.2989],beirut:["ليالي بيروت",7.9003,98.2962],phiphi:["Maya Bay و Phi Phi",7.678,98.766],hanuman:["Hanuman World",7.879,98.33],jamesbond:["جزيرة جيمس بوند",8.2747,98.5011],naka:["سوق Naka",7.859,98.364],oldtown:["Old Town وسوق الأحد",7.8846,98.3875],central:["Central Phuket",7.8915,98.368],elephant:["محمية الفيلة",8.03,98.408],wyndham:["Wyndham كاليم",7.91,98.297],carnival:["Carnival Magic",7.956,98.287],karonview:["Karon Viewpoint",7.7967,98.3053],kata:["شاطئ Kata",7.82,98.2985],promthep:["Promthep Cape",7.762,98.305],rawai:["سوق السمك Rawai",7.776,98.328],andamanda:["Andamanda",7.918,98.356],radisson:["Radisson ماي خاو",8.14,98.296],maikhao:["شاطئ Mai Khao",8.11,98.303],naiyang:["شاطئ Nai Yang",8.088,98.296],similan:["جزر Similan",8.655,97.645],karonbeach:["شاطئ Karon",7.846,98.2945],treebay:["Tree Bay",7.8,98.304],kamala:["شاطئ Kamala",7.952,98.281],samet:["Samet Nangshe",8.238,98.456]};
+// I(id, name, desc, time, photo, place, mapsQuery, zone, slot, vk, areaLabel, extra)
+const I=(id,n,d,tm,img,p,q,zone,slot,vk,area,x)=>Object.assign({id,n,d,tm,img,p,q,zone,slot,vk,area},x||{});
+const DAYS=[
+ {id:"t1d0",date:"2026-12-09",hotel:"فندق ترايب · باتونغ",hs:"ترايب",zone:"west",home:null,items:[
+  I("t1d0i0","شاطئ باتونغ ومول جنك سيلون","نتمشى بالليل أول ما نوصل.","21:15","pk_patongwalk","jungceylon","Jungceylon Phuket","west","evening","vk_patongwalk","باتونغ"),
+  I("t1d0i1","مطعم تشكن آند تشل","نتعشى برجر دجاج حلال.","21:45","pk_chicknchill","patong","Chicken & Chill Patong Phuket","west","dinner","vk_chicknchill","باتونغ")]},
+ {id:"t1d1",date:"2026-12-10",hotel:"فندق ترايب · باتونغ",hs:"ترايب",zone:"west",home:"tribe",items:[
+  I("t1d1i0","عربات اللوج في هانومان وورلد","ننزل بمسار طوله 1200 متر وسط الغابة.","10:00","pk_hanuman_luge","hanuman","Hanuman World Phuket","town","morning","vk_hanuman_luge","هانومان وورلد",{prebooked:true}),
+  I("t1d1i1","الدبابات في هانومان وورلد","نسوق دبابات بين الطين والغابة.","11:00","pk_hanuman_atv","hanuman","Hanuman World Phuket","town","morning","vk_hanuman_atv","هانومان وورلد",{prebooked:true}),
+  I("t1d1i2","مطعم ثري مونكيز في هانومان وورلد","نتغدى في جلسات خشب بين الأشجار.","12:30","pk_threemonkeys","hanuman","Three Monkeys Restaurant Phuket","town","lunch","vk_threemonkeys","هانومان وورلد",{prebooked:true}),
+  I("t1d1-patong-afternoon","تمشية على شاطئ باتونغ","بعد الراحة في الفندق، نتمشى على الشاطئ قبل عشاء ليالي بيروت.","16:30","pk_patong_beach","patong","Patong Beach","west","afternoon","vk_patongbeach","باتونغ"),
+  I("t1d1i3","مطعم ليالي بيروت على شاطئ باتونغ","نتعشى لبناني ونشوف عرض النار.","19:30","pk_layali","beirut","Layali Beirut Restaurant Patong","west","dinner","vk_layali","باتونغ")]},
+ {id:"t1d2",date:"2026-12-11",hotel:"فندق ترايب · باتونغ",hs:"ترايب",zone:"west",home:"tribe",items:[
+  I("t1d2i1","شاطئ كارون","نسبح ونجلس على البحر.","14:30","pk_karonbeach","karonbeach","Karon Beach Phuket","south","afternoon","vk_karonbeach","كارون"),
+  I("t1d2i2","كافيه ذا كميون","نشرب قهوة ونجرب التيراميسو فوق الصخور.","16:00","pk_commune","karonbeach","The Commune Karon Phuket","south","afternoon","vk_commune","كارون"),
+  I("t1d2i3","إطلالة كارون","نشوف ثلاث شواطئ من نقطة وحدة.","17:00","pk_karonview","karonview","Karon Viewpoint","south","sunset","vk_karonview","كارون"),
+  I("t1d2i4","مطعم تري باي كلوب هاوس","نوصل قبل الغروب المتوقع قرابة 18:10، ونتعشى على التلة.","17:30","pk_treebay","treebay","Tree Bay Club House Phuket","south","dinner","vk_treebay","كارون")]},
+ {id:"t1d3",date:"2026-12-12",hotel:"فندق ترايب · باتونغ",hs:"ترايب",zone:"west",home:"tribe",items:[
+  I("t1d3i0","جزر في في وخليج مايا باي","رحلة يوم كامل بالسبيد بوت بين الجزر، وسنوركل.","08:00","pk_phiphi","phiphi","Maya Bay Phi Phi","any","fullday","vk_phiphi","في في",{prebooked:true}),
+  I("t1d3i1","مطعم اليمن السعيد","نتعشى مندي.","19:30","pk_yemen2","patong","مطعم اليمن السعيد Patong","west","dinner","vk_yemen","باتونغ"),
+  I("t1d3i2","سوق ناكا الليلي","أكل شارع وملابس وهدايا.","21:00","pk_naka","naka","Naka Weekend Market Phuket","town","evening","vk_naka","ناكا",{days:[0,6]})]},
+ {id:"t1d4",date:"2026-12-13",hotel:"فندق ترايب · باتونغ",hs:"ترايب",zone:"west",home:"tribe",items:[
+  I("t1d4i0","مول سنترال بوكيت","نتسوق في أكبر مول في بوكيت.","10:30","pk_central","central","Central Phuket","town","morning","vk_central","بوكيت تاون"),
+  I("t1d4i1","مطعم إيفي التركي في المدينة القديمة","نتغدى تركي حلال.","13:00","pk_efe","oldtown","Efe Turkish Restaurant Phuket Town","town","lunch","vk_efe","المدينة القديمة"),
+  I("t1d4i2","المدينة القديمة في بوكيت","نتمشى بين البيوت الملونة والكافيهات، ونصور.","14:00","pk_oldtown","oldtown","Phuket Old Town","town","afternoon","vk_oldtown","المدينة القديمة"),
+  I("t1d4i3","محل بوكيتيك","نجرب الفرنش توست المشهور.","15:00","pk_phuketique","oldtown","Phuketique Phuket Old Town","town","afternoon","vk_phuketique","المدينة القديمة"),
+  I("t1d4i4","سوق الأحد في شارع ثالانغ","نتمشى في السوق مع الغروب ونشتري هدايا.","16:30","pk_sunday","oldtown","Phuket Sunday Walking Street Thalang Road","town","sunset","vk_sunday","المدينة القديمة",{days:[0]}),
+  I("t1d4i5","مطعم سنتريكو المكسيكي","نتعشى مكسيكي حلال.","19:00","pk_centrico","oldtown","Centrico Mexican Halal Phuket","town","dinner","vk_centrico","المدينة القديمة")]},
+ {id:"t1d5",date:"2026-12-14",hotel:"ننتقل من ترايب لويندهام · كاليم",hs:"ترايب ← ويندهام",zone:"west",home:"tribe",items:[
+  I("t1d5i0","مسبح فندق ترايب","نرتاح قبل ما نطلع من الفندق.","09:00","pk_tribe","tribe","Tribe Phuket Patong","west","morning","vk_tribe","باتونغ",{pin:true}),
+  I("t1d5i1","مطعم نكهة وبهار في باتونغ","نتغدى كويتي.","13:00","pk_kuwait","patong","نكهة وبهار Patong","west","lunch","vk_kuwait","باتونغ"),
+  I("t1d5i2","كرنفال ماجيك في كامالا","نشوف عروض الأنوار والمسرح الكبير بالليل، ونتعشى هناك.","17:30","pk_carnival","carnival","Carnival Magic Phuket","west","dinner","vk_carnival","كامالا",{prebooked:true})]},
+ {id:"t1d6",date:"2026-12-15",hotel:"فندق ويندهام · كاليم",hs:"ويندهام",zone:"west",home:"wyndham",items:[
+  I("t1d6i0","مسبح فندق ويندهام","نرتاح الصبح والفندق يطل على البحر.","09:00","pk_wyndham","wyndham","Wyndham Grand Phuket Kalim Bay","west","morning","vk_wyndham","كاليم",{pin:true}),
+  I("t1d6i1","مطعم مروش","نتغدى لبناني حلال.","13:00","pk_marush","patong","Marush Lebanese Restaurant Patong","west","lunch","vk_marush","باتونغ"),
+  I("t1d6i2","شاطئ كامالا","نسبح ونجلس، ونركب خيل على الشاطئ قبل الغروب إذا حبينا.","15:30","pk_kamala","kamala","Kamala Beach Phuket","west","afternoon","vk_kamala","كامالا"),
+  I("t1d6i3","مطعم الطربوش في باتونغ","نتعشى لبناني حلال.","19:00","pk_marush","patong","Al Tarboush Restaurant Patong","west","dinner","vk_tarboush","باتونغ")]},
+ {id:"t1d7",date:"2026-12-16",hotel:"ننتقل من ويندهام لراديسون · ماي خاو",hs:"ويندهام ← راديسون",zone:"north",amZone:"west",home:"wyndham",items:[
+  I("t1d7i0","منتجع راديسون بلو ماي خاو","نتغدى ونرتاح في المسبح.","13:00","pk_radisson","radisson","Radisson Blu Resort Phuket Mai Khao Beach","north","lunch","vk_radisson","ماي خاو",{pin:true}),
+  I("t1d7i1","شاطئ ماي خاو","نشوف الغروب والطيارات تنزل فوق الشاطئ.","17:30","pk_maikhao","maikhao","Mai Khao Beach","north","sunset","vk_maikhao","ماي خاو")]},
+ {id:"t1d8",date:"2026-12-17",hotel:"منتجع راديسون بلو · ماي خاو",hs:"راديسون",zone:"north",home:"radisson",items:[
+  I("t1d8i0","إطلالة سامت نانغشي","نطلع الساعة 5 الصبح ونشوف الشروق على خليج فانغ نغا، ونفطر هناك.","06:00","pk_samet","samet","Samet Nangshe Viewpoint","north","morning","vk_samet","فانغ نغا"),
+  I("t1d8i1","منتجع راديسون بلو ماي خاو","نرتاح بقية اليوم في المنتجع والبحر.","11:00","pk_radisson","radisson","Radisson Blu Resort Phuket Mai Khao Beach","north","morning","vk_radisson","ماي خاو",{pin:true}),
+  I("t1d7i2","شاطئ ناي يانغ وعشاء اختياري","بعد الراحة، نتمشى على الشاطئ ونقدر نتعشى في المنطقة.","16:00","pk_naiyang","naiyang","Nai Yang Beach","north","sunset","vk_naiyang","ناي يانغ")]},
+ {id:"t1d9",date:"2026-12-18",hotel:"راديسون ← المطار · الطيارة 15:30",hs:"راديسون ← المطار",zone:"north",home:"radisson",morningOnly:true,items:[
+  I("t1d9i0","جلسة اختيارية على شاطئ ماي خاو","آخر جلسة على البحر بعد الفطور.","09:30","pk_maikhao","maikhao","Mai Khao Beach","north","morning","vk_maikhao","ماي خاو"),
+  I("t1d9i1","مطار بوكيت","نطير لجدة الساعة 3:30 العصر.","12:00","pk_airport","airport","Phuket International Airport","north","morning","vk_airport","المطار",{pin:true})]}
+];
+// S(id, vk, name, desc, cat, zone, slot, place, mapsQuery, photo, areaLabel, extra)
+const S=(id,vk,n,d,cat,zone,slot,p,q,img,area,x)=>Object.assign({id,vk,n,d,cat,zone,slot,p,q,img,area},x||{});
+const SUGS=[
+ S("sug_kata","vk_kata","شاطئ كاتا","شاطئ رملي واسع وموجه لطيف، ممتاز للسباحة والجلسة لين الغروب.","beach","south","afternoon","kata","Kata Beach Phuket","pk_kata","كاتا"),
+ S("sug_freedom","vk_freedom","شاطئ فريدوم","خليج صغير مخفي بماء صافي، نوصله بقارب لونغ تيل من باتونغ.","beach","west","afternoon",null,"Freedom Beach Phuket","pk_freedom","باتونغ"),
+ S("sug_naiharn","vk_naiharn","شاطئ ناي هارن","من أهدأ وأحلى شواطئ الجنوب، وجنبه بحيرة نتمشى حولها.","beach","south","afternoon",null,"Nai Harn Beach Phuket","pk_naiharn","ناي هارن"),
+ S("sug_surin","vk_surin","شاطئ سورين","شاطئ راقي قريب من كاليم وكامالا، رمله ناعم وعليه كافيهات.","beach","west","afternoon",null,"Surin Beach Phuket","pk_surin","سورين"),
+ S("sug_promthep","vk_promthep","إطلالة برومثيب كيب","أشهر نقطة غروب في بوكيت، على رأس الجزيرة الجنوبي.","cafe","south","sunset","promthep","Promthep Cape Phuket","pk_promthep","راواي"),
+ S("sug_madoobua","vk_madoobua","كافيه ما دو بوا (Ma Doo Bua)","كافيه وسط بركة زهور اللوتس، مكان حلو للتصوير والحلا.","cafe","town","afternoon",null,"Ma Doo Bua Cafe Phuket","pk_madoobua","ثالانغ"),
+ S("sug_rockbeach","vk_rockbeach","إطلالة كافيه روك بيتش · كارون","قهوة على الصخور فوق بحر كارون، وأحلى وقت لها الغروب.","cafe","south","sunset","karonview","Rock Beach Cafe Karon Phuket","pk_karonview","كارون"),
+ S("sug_hadramout","vk_hadramout","مطعم حضرموت للمندي","مندي ومظبي يمني في باتونغ.","halal","west","dinner","patong","Hadramout Restaurant Patong","pk_hadramout","باتونغ"),
+ S("sug_omtala","vk_omtala","مطعم أوم تالا الحلال","أكل عربي وبحري، وعليه شعار حلال.","halal","west","lunch","patong","Om Tala Restaurant Patong","pk_omtala","باتونغ"),
+ S("sug_manqal","vk_manqal","مطعم منقل الشرق الأردني","أكل أردني، والمقلوبة عندهم مشهورة. في شارع العرب بباتونغ.","halal","west","dinner","patong","Manqal Al Sharq Patong","pk_layali","باتونغ"),
+ S("sug_oasis","vk_oasis","مطعم أواسيس سي فود حلال","مأكولات بحرية حلال في باتونغ.","halal","west","dinner","patong","Oasis Seafood Halal Patong","pk_rawai","باتونغ"),
+ S("sug_rawai","vk_rawai","سوق السمك في راواي","نختار السمك والروبيان من السوق ويطبخونه لنا في المطاعم اللي جنبه.","halal","south","dinner","rawai","Rawai Seafood Market Phuket","pk_rawai","راواي"),
+ S("sug_chillva","vk_chillva","سوق تشيلفا الليلي (Chillva Market)","سوق ليلي بحاويات ملونة، أكل شارع وملابس وجلسات.","market","town","evening",null,"Chillva Market Phuket","pk_chillva","بوكيت تاون"),
+ S("sug_malin","vk_malin","سوق مالين بلازا الليلي (Malin Plaza)","سوق أكل وفواكه وهدايا قريب من شاطئ باتونغ.","market","west","evening",null,"Malin Plaza Patong","pk_malin","باتونغ"),
+ S("sug_porto","vk_porto","بورتو دي بوكيت (Porto de Phuket)","مجمع تسوق مفتوح بتصميم أنيق ومطاعم، بين سورين وبانغ تاو.","market","west","afternoon",null,"Porto de Phuket","pk_porto","تشيرنغ تالاي"),
+ S("sug_jamesbond","vk_jamesbond","جزيرة جيمس بوند","جولة بحرية في خليج فانغ نغا بين الصخور الكلسية، وكاياك بين الكهوف.","adventure","any","fullday","jamesbond","James Bond Island","pk_jamesbond","فانغ نغا"),
+ S("sug_similan","vk_similan","جزر سميلان","من أحلى أماكن السنوركل في تايلاند، رحلة يوم كامل بالسبيد بوت من خاو لاك.","adventure","any","fullday","similan","Similan Islands","pk_similan","خاو لاك"),
+ S("sug_elephant","vk_elephant","محمية الفيلة الأخلاقية","نطعم الفيلة ونتمشى معها بدون ركوب، تجربة هادية ولطيفة.","adventure","town","morning","elephant","Phuket Elephant Sanctuary","pk_elephant","بوكيت"),
+ S("sug_andamanda","vk_andamanda","حديقة أنداماندا المائية (Andamanda)","حديقة مائية كبيرة بزحاليق وألعاب، تبيلها نص يوم.","adventure","town","morning","andamanda","Andamanda Phuket","pk_andamanda","كاثو"),
+ S("sug_naiyang","vk_naiyang","جولة شاطئ ناي يانغ للغروب","نتمشى على شاطئ ناي يانغ وقت الغروب ونشوف الطيارات قريبة.","beach","north","sunset","naiyang","Nai Yang Beach","pk_naiyang","ناي يانغ")
+];
+const CAT={beach:["شاطئ","🏖️"],halal:["مطعم حلال","🍽️"],cafe:["كافيه وإطلالة","☕"],market:["سوق وتسوق","🛍️"],adventure:["مغامرة","🧭"]};
+const FB={food:["#E56A43","#F4A259","🍽️"],beach:["#0E8A78","#38BDF8","🏖️"],market:["#6D28D9","#E56A43","🛍️"],cafe:["#7C4A2D","#D9A066","☕"],spark:["#0E2A47","#2D6CA8","✨"]};
+const CRED={pk_phiphi:["https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG","Diego Delso","CC BY-SA 3.0"],pk_oldtown:["https://commons.wikimedia.org/wiki/File:Thalang_Road_1.jpg","Slleong","CC0"],pk_karonview:["https://commons.wikimedia.org/wiki/File:Phuket_Aerial.jpg","Bennypc","CC BY-SA 4.0"],pk_maikhao:["https://commons.wikimedia.org/wiki/File:Mai_Khao_Banner.jpg","Ben Reeves from Phuket, Thailand","CC BY 2.0"],pk_naiyang:["https://commons.wikimedia.org/wiki/File:Nai_Yang_Beach_(43).jpg","Wolfgang Holzem","CC BY-SA 4.0"],pk_patongwalk:["https://commons.wikimedia.org/wiki/File:Jungceylon_Patong_Thajsko_2018_2.jpg","Karelj","CC BY-SA 4.0"],pk_central:["https://commons.wikimedia.org/wiki/File:Central_Phuket_shopping_mall.jpg","Deepak-nsk","CC0"],pk_karonbeach:["https://commons.wikimedia.org/wiki/File:Sunset_at_Karon_Beach,_Phuket,_Thailand_2.JPG","Pather alexiy","CC BY-SA 3.0"],pk_kamala:["https://commons.wikimedia.org/wiki/File:Kamala_beach.jpg","govertvissers","CC BY-SA 3.0"],pk_samet:["https://commons.wikimedia.org/wiki/File:Samet_Nangshe.jpg","Kamol2523","CC BY-SA 4.0"],pk_kata:["https://commons.wikimedia.org/wiki/File:Phuket_-_Kata_Beach_001.jpg","ADwarf","Public domain"],pk_promthep:["https://commons.wikimedia.org/wiki/File:Beautiful_Sunset_on_Promthep_Cape,_Phuket_island,_Thailand.jpg","Phuket@photographer.net","CC BY 2.0"],pk_rawai:["https://commons.wikimedia.org/wiki/File:Phuket_-_Rawai_Beach_11.jpg","ADwarf","Public domain"],pk_jamesbond:["https://commons.wikimedia.org/wiki/File:Isla_Tapu,_Phuket,_Tailandia,_2013-08-20,_DD_36.JPG","Diego Delso","CC BY-SA 3.0"],pk_similan:["https://commons.wikimedia.org/wiki/File:Similan_Island_01_(MK).jpg","Mathias Krumbholz","CC BY-SA 3.0"],pk_elephant:["https://commons.wikimedia.org/wiki/File:P5020101_(52898556514).jpg","Luke Harold","CC0"]};
+
+const SLOT_ORDER={morning:0,fullday:0,lunch:1,afternoon:2,sunset:3,dinner:4,evening:5};
+const TPL={morning:"09:30",fullday:"08:00",lunch:"13:00",afternoon:"15:00",sunset:"17:15",dinner:"19:30",evening:"20:45"};
+const SLOT_LABEL={morning:"صباحي",fullday:"يوم كامل",lunch:"غداء",afternoon:"عصرية",sunset:"وقت الغروب",dinner:"عشاء",evening:"سهرة"};
+const CAPPED=["lunch","dinner","sunset","fullday"], DAYISH=["morning","lunch","afternoon","sunset"];
+const ZD={west:{west:0,south:1,town:1,north:2},south:{south:0,west:1,town:1,north:3},town:{town:0,west:1,south:1,north:2},north:{north:0,west:2,town:2,south:3}};
+const zd=(a,b)=>(!a||!b||a==="any"||b==="any"||!ZD[a]||ZD[a][b]==null)?1:ZD[a][b];
+const DIDX={}, DAY_BY_ID={}, BASE={}, SUG_BY_ID={};
+DAYS.forEach((d,i)=>{d.idx=i;d.wd=new Date(d.date+"T12:00:00Z").getUTCDay();d.dn=+d.date.slice(8);DIDX[d.id]=i;DAY_BY_ID[d.id]=d;d.items.forEach(it=>BASE[it.id]=it)});
+SUGS.forEach(s=>SUG_BY_ID[s.id]=s);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const tmin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?(+m[1])*60+(+m[2]):NaN};
+const tfmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const norm=t=>{const m=tmin(t);return isNaN(m)?"":tfmt(m)};
+const slotOf=t=>{const m=tmin(t);if(isNaN(m))return "afternoon";return m<690?"morning":m<870?"lunch":m<1005?"afternoon":m<1110?"sunset":m<1230?"dinner":"evening"};
+const sortKey=x=>{const m=tmin(x.tm);return isNaN(m)?600+SLOT_ORDER[x.slot||"afternoon"]*200:m};
+const byTime=(a,b)=>sortKey(a)-sortKey(b);
+const dayShort=id=>{const d=DAY_BY_ID[id];return d?WD[d.wd]+" "+d.dn:""};
+const dayLong=id=>dayShort(id)+" ديسمبر";
+
+// ---- Phuket time (Asia/Bangkok)
+function pkNow(){
+  if(NOW_OVR)return {date:NOW_OVR.slice(0,10),min:(+NOW_OVR.slice(11,13))*60+(+NOW_OVR.slice(14,16))};
+  const o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(p=>o[p.type]=p.value);
+  return {date:`${o.year}-${o.month}-${o.day}`,min:((+o.hour)%24)*60+(+o.minute)}}
+function nowInfo(){const n=pkNow();return {date:n.date,min:n.min,idx:DAYS.findIndex(d=>d.date===n.date),before:n.date<DAYS[0].date,after:n.date>DAYS[DAYS.length-1].date}}
+
+// ---- plan.json ops (idempotent; legacy off/on/add/del accepted unchanged)
+const conflicts=new Set();
+function apply(p,ops){
+  p=clone(p||{});p.off=p.off||{};p.added=p.added||{};p.done=p.done||{};p.moves=p.moves||{};p.rev=p.rev||0;if(p.prevMoves===undefined)p.prevMoves=null;
+  (ops||[]).forEach(o=>{const k=o[0];
+    if(k==="off"){p.off[o[1]]={by:o[2]};delete p.done[o[1]]}
+    else if(k==="on")delete p.off[o[1]];
+    else if(k==="done"){p.done[o[1]]={by:o[2],at:o[4]||new Date().toISOString(),day:o[3]};delete p.off[o[1]]}
+    else if(k==="undone")delete p.done[o[1]];
+    else if(k==="add"){if(!o[2]||!o[2].id)return;const a=(p.added[o[1]]=p.added[o[1]]||[]);if(!Object.values(p.added).some(l=>(l||[]).some(x=>x.id===o[2].id)))a.push(o[2])}
+    else if(k==="del"){let hit=false;if(p.added[o[1]]){const n=p.added[o[1]].filter(x=>x.id!==o[2]);hit=n.length!==p.added[o[1]].length;p.added[o[1]]=n}
+      if(!hit)Object.keys(p.added).forEach(d=>{p.added[d]=(p.added[d]||[]).filter(x=>x.id!==o[2])});
+      delete p.done[o[2]];delete p.off[o[2]];delete p.moves[o[2]]}
+    else if(k==="move"){p.moves[o[1]]={day:o[2],tm:o[3]||"",by:o[4]};p.rev++}
+    else if(k==="unmove"){delete p.moves[o[1]];p.rev++}
+    else if(k==="reorder"){if(p.rev!==(o[2]||0)){if(o[4])conflicts.add(o[4]);return}
+      p.prevMoves=clone(p.moves);p.moves=clone(o[1]||{});p.rev++}
+    else if(k==="undoReorder"){if(p.prevMoves!=null){p.moves=p.prevMoves;p.prevMoves=null;p.rev++}}
+  });return p}
+
+// ---- every item with its effective day (done.day > moves.day > default day); never derived from the id
+function allItems(v){
+  const out=[];
+  const mk=(b,baseDay,added)=>{const mv=v.moves[b.id],dn=v.done[b.id],off=v.off[b.id];
+    const planDay=mv&&DAY_BY_ID[mv.day]?mv.day:baseDay, day=dn&&DAY_BY_ID[dn.day]?dn.day:planDay;
+    const tm=norm(mv&&mv.tm||b.tm||"");
+    return Object.assign({},b,{baseDay,baseTm:norm(b.tm||""),planDay,day,tm,slot:b.slot||slotOf(tm),mv:mv||null,done:dn||null,off:off||null,added,builtin:!added})};
+  DAYS.forEach(d=>d.items.forEach(b=>out.push(mk(b,d.id,false))));
+  Object.keys(v.added||{}).forEach(dk=>{if(!DAY_BY_ID[dk])return;(v.added[dk]||[]).forEach(a=>{if(!a||!a.id)return;
+    const s=a.sid&&SUG_BY_ID[a.sid];
+    out.push(mk(Object.assign(s?{img:s.img,p:s.p,q:s.q,zone:s.zone,slot:s.slot,vk:s.vk,area:s.area,cat:s.cat}:{},{id:a.id,n:a.n||"",d:a.d||"",tm:a.tm||"",by:a.by||"",sid:s?a.sid:null}),dk,true))})});
+  return out}
+
+// ---- conservative zone-based auto-reorder (pure; returns a preview + full moves map)
+function computeReorder(v,opt,by){
+  const N=nowInfo();if(N.after)return null;
+  const T=N.idx, start=N.before?0:(opt.scope==="tomorrow"?T+1:T);
+  const res={start,changes:[],stuck:[],newMoves:clone(v.moves||{}),baseRev:v.rev||0};
+  if(start>DAYS.length-1)return res;
+  const cut=(!N.before&&opt.scope==="now")?N.min+30:-1;
+  const all=allItems(v).filter(x=>!x.off&&!x.done);
+  const st={},why={},stuck=new Set();all.forEach(x=>st[x.id]={d:DIDX[x.day],tm:x.tm});
+  const on=(d,ex)=>all.filter(x=>st[x.id].d===d&&x.id!==ex);
+  const cap=d=>Math.max(4,DAYS[d].items.length);
+  const frozen=x=>{const d=DIDX[x.day];return d<start||!!x.pin||(x.added&&!x.sid)||(opt.keepBooked&&!!x.prebooked)||(d===T&&cut>=0&&tmin(x.tm)<N.min)};
+  // transition days: the morning is still spent near the old hotel (amZone)
+  const ruleOK=(x,d)=>{const D=DAYS[d];return !(x.days&&!x.days.includes(D.wd))&&!(D.morningOnly&&x.slot!=="morning")&&!(D.amZone&&(x.slot==="morning"||x.slot==="fullday")&&x.zone&&zd(x.zone,D.amZone)>1)};
+  const fits=(x,d)=>{if(d<start||d>DAYS.length-1||!ruleOK(x,d))return false;
+    if(d===T&&cut>=0&&tmin(TPL[x.slot]||"15:00")<cut)return false;
+    const o=on(d,x.id);if(o.length+1>cap(d))return false;
+    if(CAPPED.includes(x.slot)&&o.some(y=>y.slot===x.slot))return false;
+    if(x.slot==="fullday"&&o.some(y=>DAYISH.includes(y.slot)))return false;
+    if(DAYISH.includes(x.slot)&&o.some(y=>y.slot==="fullday"))return false;
+    return true};
+  const aff=(x,d)=>{if(!x.zone||x.zone==="any")return 1;const z=new Set([DAYS[d].zone]);on(d,x.id).forEach(y=>{if(y.zone&&y.zone!=="any")z.add(y.zone)});return Math.min(...[...z].map(k=>zd(x.zone,k)))};
+  const moveTo=(x,d,r)=>{st[x.id]={d,tm:null};why[x.id]=r;stuck.delete(x)};
+  const relocate=(x,from,r)=>{let best=null;for(let d=start;d<DAYS.length;d++){if(d===from||!fits(x,d)||aff(x,d)>1)continue;const sc=aff(x,d)*10+Math.abs(d-from)*2+on(d,x.id).length;if(!best||sc<best.sc)best={d,sc}}
+    if(best){moveTo(x,best.d,r);return true}stuck.add(x);return false};
+  // A) hard rules: weekday / last-day morning only / slot caps / full-day clash / overload
+  for(let d=start;d<DAYS.length;d++){
+    on(d).filter(x=>!frozen(x)&&!ruleOK(x,d)).forEach(x=>relocate(x,d,"قيود اليوم"));
+    CAPPED.forEach(s=>{const g=on(d).filter(x=>x.slot===s);if(g.length<2)return;
+      const keep=g.find(frozen)||g.find(x=>x.baseDay===DAYS[d].id&&!x.mv)||g[0];
+      g.forEach(x=>{if(x!==keep&&!frozen(x))relocate(x,d,"تعارض بالوقت")})});
+    const fd=on(d).filter(x=>x.slot==="fullday"),di=on(d).filter(x=>DAYISH.includes(x.slot));
+    if(fd.length&&di.length){if(di.some(frozen)&&!frozen(fd[0]))relocate(fd[0],d,"تعارض بالوقت");else di.filter(x=>!frozen(x)).forEach(x=>relocate(x,d,"تعارض بالوقت"))}
+    let guard=0;while(on(d).length>cap(d)&&guard++<10){
+      const c=on(d).filter(x=>!frozen(x)).sort((a,b)=>((a.day===a.baseDay&&!a.mv)-(b.day===b.baseDay&&!b.mv))||(aff(b,d)-aff(a,d))||(sortKey(b)-sortKey(a)))[0];
+      if(!c||!relocate(c,d,"لتوازن الأيام"))break}}
+  // B) stranded far from the hotel (e.g. a west beach on a north-hotel day)
+  for(let d=start;d<DAYS.length;d++)on(d).filter(x=>!frozen(x)&&x.zone&&x.zone!=="any"&&zd(x.zone,DAYS[d].zone)>=2&&aff(x,d)>=2).forEach(x=>{
+    let best=null;for(let e=start;e<DAYS.length;e++){if(e===d||!fits(x,e)||zd(x.zone,DAYS[e].zone)>1)continue;const sc=Math.abs(e-d)*2+on(e,x.id).length;if(!best||sc<best.sc)best={e,sc}}
+    if(best)moveTo(x,best.e,"أقرب للفندق")});
+  // C) fill days that emptied out (early check / cancel) from fuller days with matching zone
+  const isGap=d=>{const n=on(d).length;return n<DAYS[d].items.length&&n<=2};
+  for(let g=start;g<DAYS.length;g++){let guard=0;while(isGap(g)&&guard++<3){
+    const n=on(g).length;let best=null;
+    for(let d=start;d<DAYS.length;d++){if(d===g)continue;const dn=on(d),after=dn.length-1;
+      if(after<n+1)continue;
+      dn.forEach(x=>{if(frozen(x)||!fits(x,g)||zd(x.zone,DAYS[g].zone)>1||aff(x,g)>aff(x,d))return;
+        const sc=aff(x,g)*10+Math.abs(d-g)*3-dn.length*2+(x.prebooked?6:0);if(!best||sc<best.sc)best={x,sc}})}
+    if(!best)break;moveTo(best.x,g,"يعبّي يوم فضى")}}
+  // D) clean template times for moved items, then untangle exact time clashes
+  const pick=(x,d)=>{const lo=(d===T&&cut>=0)?cut:0,hi=DAYS[d].morningOnly?720:1350;
+    const taken=on(d,x.id).map(y=>tmin(st[y.id].tm)).filter(n=>!isNaN(n));
+    let base=tmin(TPL[x.slot]||"15:00");if(base<lo)base=Math.ceil(lo/15)*15;
+    const pref=[DAYS[d].id===x.baseDay?tmin(x.baseTm):NaN,tmin(x.tm)].filter(n=>!isNaN(n));
+    for(const t of pref.concat([0,45,-45,90,-90,135,180].map(o=>base+o))){if(t<lo||t>hi)continue;if(taken.every(n=>Math.abs(n-t)>=40))return tfmt(t)}
+    return tfmt(Math.min(Math.max(base,lo),hi))};
+  all.filter(x=>st[x.id].tm===null).sort((a,b)=>SLOT_ORDER[a.slot]-SLOT_ORDER[b.slot]).forEach(x=>{st[x.id].tm=pick(x,st[x.id].d)});
+  for(let d=start;d<DAYS.length;d++){const seen={};on(d).sort((a,b)=>(frozen(b)-frozen(a))||(tmin(st[a.id].tm)-tmin(st[b.id].tm))).forEach(x=>{const k=st[x.id].tm;if(!k)return;
+    if(seen[k]&&!frozen(x)){st[x.id].tm=pick(x,d);why[x.id]=why[x.id]||"تعارض بالوقت"}seen[st[x.id].tm]=1})}
+  // E) diff + full moves map
+  all.forEach(x=>{const s=st[x.id];if(s.d===DIDX[x.day]&&s.tm===x.tm)return;const nd=DAYS[s.d].id;
+    res.changes.push({id:x.id,x,from:x.day,to:nd,ftm:x.tm,tm:s.tm,why:why[x.id]||"ترتيب"});
+    if(nd===x.baseDay&&s.tm===x.baseTm)delete res.newMoves[x.id];else res.newMoves[x.id]={day:nd,tm:s.tm,by:by||""}});
+  res.changes.sort((a,b)=>DIDX[a.to]-DIDX[b.to]||tmin(a.tm)-tmin(b.tm));
+  res.stuck=[...stuck].filter(x=>!why[x.id]);
+  return res}
+
+// ---- automatic new-place suggestions (vk de-dup + smart restore of cancelled built-ins)
+function suggestionsFor(v,all,N,selIdx){
+  const activeVK=new Set(),doneVK=new Set(),offBI={};
+  all.forEach(x=>{if(!x.vk)return;if(x.done)doneVK.add(x.vk);else if(!x.off)activeVK.add(x.vk)});
+  all.forEach(x=>{if(x.off&&x.builtin&&x.vk&&!activeVK.has(x.vk)&&!doneVK.has(x.vk)&&!offBI[x.vk])offBI[x.vk]=x});
+  const ref=DAYS[N.idx>=0?N.idx:selIdx], curSlot=N.idx>=0?slotOf(tfmt(N.min)):null;
+  const list=SUGS.filter(s=>!activeVK.has(s.vk)&&!doneVK.has(s.vk)).map((s,i)=>({s,i,restore:offBI[s.vk]||null,near:s.zone===ref.zone,
+    score:(s.zone===ref.zone?30:0)+(zd(s.zone,ref.zone)===1&&s.zone!=="any"?8:0)+(curSlot&&s.slot===curSlot?15:0)})).sort((a,b)=>b.score-a.score||a.i-b.i);
+  const covered=new Set(list.filter(r=>r.restore).map(r=>r.s.vk));
+  const restorable=Object.values(offBI).filter(x=>!covered.has(x.vk));
+  return {list,restorable,ref}}
 const SC=(function(){
   const cryptoEngine = ((function(){
   const exports = {};
@@ -434,81 +785,274 @@ exports.init = init;
 })());
 const decode = codec.init(cryptoEngine).decode;
 return {cryptoEngine,decode};})();
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS=k=>"sgtrip:"+k;
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(LS(k));return v?JSON.parse(v):d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(LS(k),JSON.stringify(v))}catch(e){}};
-let GH=null, me=lsGet("me",""), plan=lsGet("plan",{off:{},added:{}}), sha=null, queue=lsGet("planq",[]), syncing=false, openAdd=null;
-const gs=m=>document.getElementById("gstatus").innerHTML=m;
+// ?test keeps its own cache/queue (still under sgtrip:*) so test edits can never reach the real plan.json
+const PK=TEST?"plan:test":"plan", QK=TEST?"planq:test":"planq";
+let GH=null, me=lsGet("me",""), plan=lsGet(PK,{off:{},added:{}}), sha=null, queue=lsGet(QK,[]), syncing=false, openAdd=null, modalOpen=null;
+let ui=lsGet("ui",{hideDone:false}), tab="plan", sugFilter="all", lastSig="", syncState="local", started=false, lastStripSel=-1;
+const pendingRO=new Set();
+const $=s=>document.querySelector(s);
+const can=()=>!!(GH&&me);
 const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-function apply(p,ops){p=JSON.parse(JSON.stringify(p));p.off=p.off||{};p.added=p.added||{};
-  ops.forEach(o=>{if(o[0]==="off")p.off[o[1]]={by:o[2]};else if(o[0]==="on")delete p.off[o[1]];
-    else if(o[0]==="add"){(p.added[o[1]]=p.added[o[1]]||[]);if(!p.added[o[1]].some(x=>x.id===o[2].id))p.added[o[1]].push(o[2])}
-    else if(o[0]==="del"){p.added[o[1]]=(p.added[o[1]]||[]).filter(x=>x.id!==o[2])}});return p}
 const view=()=>apply(plan,queue);
-function mapSvg(mid,tk,d,nums){
-  const M=MEDIA.mm[mid], defs=MEDIA.md[mid], P=MEDIA.places[tk], n=256*2**M.z;
-  const X=lo=>(lo+180)/360*n-M.x0, Y=la=>{const s=Math.sin(la*Math.PI/180);return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n-M.y0};
-  const seq=d.items.filter(it=>nums[it.id]&&defs.includes(it.p)).map(it=>({p:it.p,no:nums[it.id]}));
-  if(d.home&&defs.includes(d.home))seq.unshift({p:d.home,no:"⌂"});
-  let out=`<image href="dmaps/${mid}.jpg" x="0" y="0" width="${M.w}" height="${M.h}" preserveAspectRatio="none"/>`;
-  for(let i=1;i<seq.length;i++){const a=P[seq[i-1].p],b=P[seq[i].p];if(seq[i-1].p===seq[i].p)continue;
-    const x1=X(a[2]),y1=Y(a[1]),x2=X(b[2]),y2=Y(b[1]),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,o=Math.min(50,len*.15);
-    const pd=`M${x1},${y1} Q${mx-dy/len*o},${my+dx/len*o} ${x2},${y2}`;
-    out+=`<path d="${pd}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".9"/><path d="${pd}" fill="none" stroke="#0B7566" stroke-width="6" stroke-linecap="round"/>`}
-  const by={};seq.forEach(s=>(by[s.p]=by[s.p]||[]).push(s.no));
-  Object.entries(by).forEach(([k,list])=>{const label=list.join("·"),x=X(P[k][2]),y=Y(P[k][1]),home=k===d.home,lab=home?"":label,w=home?34:Math.max(44,22+lab.length*14);
-    out+=`<rect x="${x-w/2}" y="${y-22}" width="${w}" height="44" rx="22" fill="${home?"#0B7566":"#13201B"}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" direction="ltr">${lab}</text><text x="${x}" y="${y+54}" text-anchor="middle" font-size="25" font-weight="700" fill="#13201B" stroke="#fff" stroke-width="7" paint-order="stroke" font-family="IBM Plex Sans Arabic,sans-serif">${esc(home?"الفندق":P[k][0])}</text>`});
-  return `<div class="mapbox"><svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="خريطة ${esc(d.t)}">${out}</svg></div>`}
-document.getElementById("credlist").innerHTML=Object.values(MEDIA.cred).map(c=>`<li><a href="${c.page}" target="_blank" rel="noopener">${esc(c.author||"مجهول")}</a> · ${esc(c.license||"")}</li>`).join("");
-function render(){
-  const v=view(), can=!!(GH&&me);
-  document.getElementById("trips").innerHTML=TRIPS.map(tr=>tr.days.map(d=>{
-    const defs=[].concat(...d.maps.map(m=>MEDIA.md[m])); let n=0; const nums={};
-    d.items.forEach(it=>{if(it.p&&defs.includes(it.p)&&!v.off[it.id])nums[it.id]=++n});
-    const items=d.items.map(it=>{const off=v.off[it.id];return `<li class="${off?"off":""}"><span class="tm">${it.tm||""}</span><b>${nums[it.id]?`<span class="pinno">${nums[it.id]}</span>`:""}${esc(it.n)}</b><span class="d">${esc(it.d)}</span>${it.img?`<img class="ph" src="${it.img}" alt="${esc(it.n)}" loading="lazy">`:""}${can||off?`<span class="act">${off?`<span>ألغاها ${esc(off.by||"")}</span>`:""}${can?`<button data-op="${off?"on":"off"}" data-id="${it.id}">${off?"رجّعها":"إلغاء"}</button>`:""}</span>`:""}</li>`}).join("")
-      +(v.added[d.id]||[]).map(a=>`<li class="added">${a.tm?`<span class="tm">${esc(a.tm)}</span>`:""}<b>${esc(a.n)}</b>${a.d?`<span class="d">${esc(a.d)}</span>`:""}<span class="act"><span>أضافها ${esc(a.by||"")}</span>${can?`<button data-op="del" data-day="${d.id}" data-id="${a.id}">إلغاء</button>`:""}</span></li>`).join("");
-    const form=openAdd===d.id?`<form class="add" data-day="${d.id}"><input name="tm" type="time" aria-label="الوقت (اختياري)"><input name="n" maxlength="80" placeholder="اسم الفعالية أو المكان" required><input name="d" maxlength="160" placeholder="وش بنسوي فيها (اختياري)"><div class="btns"><button>إضافة</button><button type="button" class="cancel">تراجع</button></div></form>`:(can?`<button class="addbtn" data-addday="${d.id}">+ إضافة فعالية</button>`:"");
-    return `<h3>${esc(d.t)}${d.s?`<small>${esc(d.s)}</small>`:""}</h3>${d.maps.map(m=>mapSvg(m,"t1",d,nums)).join("")}<ul>${items}</ul>${form}`}).join("")).join("");
-  const f=document.querySelector("form.add input"); if(f)f.focus();
+let sel=(()=>{const N=nowInfo();return N.idx>=0?N.idx:(N.before?0:DAYS.length-1)})();
+const enc=encodeURIComponent;
+const ll=k=>PLACES[k]?PLACES[k][1]+","+PLACES[k][2]:null;
+const mapUrl=it=>"https://www.google.com/maps/search/?api=1&query="+enc(it.q||ll(it.p)||(it.n+" بوكيت"));
+function routeUrl(D,items){
+  const origin=D.home?ll(D.home):null,pts=[];
+  items.forEach(it=>{const s=ll(it.p)||it.q;if(s&&s!==(pts.length?pts[pts.length-1]:origin))pts.push(s)});
+  if(!pts.length)return null;
+  const dest=pts.pop(),wps=pts.slice(0,9);
+  let u="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+enc(dest);
+  if(origin)u+="&origin="+enc(origin);if(wps.length)u+="&waypoints="+enc(wps.join("|"));return u}
+const guessCat=n=>/مطعم|عشاء|غداء|فطور|أكل|مندي|برجر|مشويات/.test(n)?"food":/شاطئ|بحر|سباحة|جزيرة|جزر|سنوركل/.test(n)?"beach":/سوق|مول|تسوق|محل|هدايا/.test(n)?"market":/كافيه|قهوة|كوفي|حلا|آيس/.test(n)?"cafe":"spark";
+const nAct=n=>n===0?"فاضي":n===1?"فعالية وحدة":n===2?"فعاليتين":n+(n<=10?" فعاليات":" فعالية");
+const remTxt=n=>n===0?"خلصنا ✓":n===1?"باقي فعالية":n===2?"باقي فعاليتين":"باقي "+n+(n<=10?" فعاليات":" فعالية");
+function photo(it,eager){
+  if(it.img)return `<img src="act/${it.img}.jpg" alt="" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" onerror="this.remove()">`;
+  const f=FB[guessCat(it.n||"")];return `<span class="fbico" aria-hidden="true">${f[2]}</span>`}
+const phStyle=it=>{if(it.img)return "";const f=FB[guessCat(it.n||"")];return ` style="background:linear-gradient(135deg,${f[0]},${f[1]})"`};
+const thumb=it=>it.img?`<img class="thumb" src="act/${it.img}.jpg" alt="" loading="lazy">`:`<span class="thumb"${phStyle(it)}>${FB[guessCat(it.n||"")][2]}</span>`;
+function setHTML(el,h){if(el._h!==h){el.innerHTML=h;el._h=h}}
+// keyed DOM patch: untouched cards keep their nodes (and decoded photos) -> no flicker on sync
+function patch(box,parts){
+  const old=new Map();[...box.children].forEach(el=>old.set(el.dataset.k,el));
+  const els=parts.map(p=>{let el=old.get(p.k);if(el&&el._h===p.h){old.delete(p.k);return el}
+    const t=document.createElement("template");t.innerHTML=p.h.trim();el=t.content.firstElementChild;el.dataset.k=p.k;el._h=p.h;return el});
+  old.forEach(el=>{if(!els.includes(el))el.remove()});
+  els.forEach((el,i)=>{if(box.children[i]!==el)box.insertBefore(el,box.children[i]||null)})}
+
+function cardHTML(it,eager){
+  const st=it.done?'<span class="pill ok">✓ رحناها</span>':it.off?'<span class="pill no">ملغية</span>':it.added?'<span class="pill add">مضافة</span>':"";
+  const sub=[it.added&&!it.sid?"فعالية مخصصة":SLOT_LABEL[it.slot]||"",it.prebooked?"محجوزة مسبقاً":"",it.pin?"الفندق":""].filter(Boolean).join(" · ");
+  const meta=[];
+  if(it.done){meta.push(`<span class="ok">✓ رحناها</span>${it.done.by?" · "+esc(it.done.by):""}`);
+    if(it.done.day!==it.planDay)meta.push(`كانت بجدول ${esc(dayShort(it.planDay))} · رحتوها ${esc(dayShort(it.done.day))} ✓`)}
+  else if(it.off)meta.push(`<span class="no">ألغاها ${esc(it.off.by||"")}</span>`);
+  if(it.added)meta.push(`أضافها ${esc(it.by||"")}${it.sid?" من الاقتراحات":""}`);
+  else if(it.mv&&!it.done){meta.push(it.mv.day!==it.baseDay?`نقلها ${esc(it.mv.by||"")} من ${esc(dayShort(it.baseDay))}`:`تغيّر وقتها${it.mv.by?" · "+esc(it.mv.by):""}`)}
+  const chk=it.off?`<button class="b main" disabled>ملغية</button>`:it.done?`<button class="b main on" data-a="check" data-id="${esc(it.id)}" aria-pressed="true">تمت ✓</button>`:`<button class="b main" data-a="check" data-id="${esc(it.id)}" aria-pressed="false">✓ رحناها</button>`;
+  return `<article class="card${it.done?" done":""}${it.off?" off":""}">
+<div class="ph"${phStyle(it)}>${photo(it,eager)}<div class="scrim"></div>
+<div class="tags">${it.tm?`<span class="pill t">${esc(it.tm)}</span>`:""}${it.area?`<span class="pill">${esc(it.area)}</span>`:""}${st}</div>
+<div class="ttl"><h3>${esc(it.n)}</h3>${sub?`<p>${esc(sub)}</p>`:""}</div></div>
+<div class="bd">${it.d?`<p class="desc">${esc(it.d)}</p>`:""}${meta.length?`<p class="meta">${meta.join(" · ")}</p>`:""}
+<div class="acts">${chk}<a class="b" href="${esc(mapUrl(it))}" target="_blank" rel="noopener">📍 الخريطة</a><button class="b more" data-a="more" data-id="${esc(it.id)}" aria-label="خيارات ${esc(it.n)}">⋯</button></div></div></article>`}
+
+function sugHTML(r,eager){
+  const s=r.s,c=CAT[s.cat];
+  return `<article class="card">
+<div class="ph">${photo(s,eager)}<div class="scrim"></div>
+<div class="tags"><span class="pill">${c[1]} ${esc(c[0])}</span><span class="pill">${esc(s.area)}</span>${r.restore?'<span class="pill add">ألغيتوها</span>':r.near?'<span class="pill near">قريب منكم</span>':""}</div>
+<div class="ttl"><h3>${esc(s.n)}</h3><p>${esc(SLOT_LABEL[s.slot])}</p></div></div>
+<div class="bd"><p class="desc">${esc(s.d)}</p>${r.restore?`<p class="meta">كانت بجدول ${esc(dayShort(r.restore.planDay))} · ألغاها ${esc(r.restore.off.by||"")}</p>`:""}
+<div class="acts">${r.restore?`<button class="b main solid" data-a="restore" data-id="${esc(r.restore.id)}">↩ رجّعها للجدول</button>`:`<button class="b main solid" data-a="sug" data-sid="${s.id}">+ أضف للجدول</button>`}<a class="b" href="${esc(mapUrl(s))}" target="_blank" rel="noopener">📍 الخريطة</a></div></div></article>`}
+
+function render(force){
+  if(modalOpen||openAdd)return;
+  const v=view(),N=nowInfo(),ok=can();
+  const sig=JSON.stringify([v,sel,tab,ui.hideDone,sugFilter,ok,me,N.idx,N.date,Math.floor(N.min/15)]);
+  if(!force&&sig===lastSig)return;lastSig=sig;
+  const all=allItems(v),D=DAYS[sel];
+  const rem=DAYS.map(d=>all.filter(x=>x.day===d.id&&!x.done&&!x.off).length);
+  const dn=DAYS.map(d=>all.filter(x=>x.day===d.id&&x.done).length);
+  const from=N.after?DAYS.length:Math.max(N.idx,0), totalRem=rem.slice(from).reduce((a,b)=>a+b,0);
+  const SG=suggestionsFor(v,all,N,sel), sugCount=SG.list.length+SG.restorable.length;
+  $("#testpill").hidden=!TEST;
+  setHTML($("#hsub"),esc(dayLong(D.id)+" · "+D.hotel));
+  setHTML($("#rem"),esc(remTxt(rem[sel])));
+  setHTML($("#tabs"),`<button role="tab" aria-selected="${tab==="plan"}" data-a="tab" data-tab="plan">الجدول <span class="cnt">${totalRem}</span></button><button role="tab" aria-selected="${tab==="sug"}" data-a="tab" data-tab="sug">اقتراحات جديدة <span class="cnt${tab!=="sug"&&sugCount?" hot":""}">${sugCount}</span></button>`);
+  $("#planv").hidden=tab!=="plan";$("#sugv").hidden=tab!=="sug";
+  if(tab==="plan"){
+    setHTML($("#subnav"),`<div class="strip" id="strip">${DAYS.map((d,i)=>{const c=["dp"];if(i===sel)c.push("sel");if(i===N.idx)c.push("today");if((N.idx>=0&&i<N.idx)||N.after)c.push("past");
+      const bg=rem[i]?`<span class="bg">${rem[i]}</span>`:dn[i]?'<span class="bg ok">✓</span>':"";
+      return `<button class="${c.join(" ")}" data-a="day" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(dayLong(d.id))}"><span class="wd">${WD[d.wd]}</span><span class="dn">${d.dn}</span>${bg}</button>`}).join("")}</div>`);
+    const list=all.filter(x=>x.day===D.id).sort(byTime);
+    const act=list.filter(x=>!x.off),offs=list.filter(x=>x.off),hid=ui.hideDone?act.filter(x=>x.done).length:0;
+    const shown=act.filter(x=>!(ui.hideDone&&x.done)).concat(offs);
+    const tot=act.length,dc=act.filter(x=>x.done).length,pct=tot?Math.round(dc/tot*100):0;
+    const tg=sel===N.idx?'<span class="tag">اليوم</span>':sel===N.idx+1&&N.idx>=0?'<span class="tag">بكرة</span>':((N.idx>=0&&sel<N.idx)||N.after)?'<span class="tag past">مضى</span>':"";
+    const route=routeUrl(D,act.filter(x=>!x.done).sort(byTime));
+    setHTML($("#dayhead"),`<div class="dhead"><div class="dtitle"><h2>${esc(dayLong(D.id))} ${tg}</h2><span class="hotel">🏨 ${esc(D.hotel)}</span></div>
+${tot?`<div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><span>خلصنا ${dc} من ${tot}</span></div>`:""}
+<div class="tools">${N.after?"":`<div class="trow"><button class="chip pri" data-a="ro">✨ إعادة ترتيب المتبقي</button>${v.prevMoves!=null?`<button class="chip" data-a="ro-undo">↶ تراجع</button>`:""}</div>`}<button class="chip${ui.hideDone?" on":""}" data-a="hide" aria-pressed="${!!ui.hideDone}">${ui.hideDone?"✓ ":""}أخفِ اللي خلصناه</button>${route?`<a class="chip" href="${esc(route)}" target="_blank" rel="noopener">🗺️ مسار اليوم</a>`:`<span class="chip dis">🗺️ مسار اليوم</span>`}</div>
+${hid?`<p class="note">أخفينا ${hid} خلصناها.</p>`:""}</div>`);
+    const parts=shown.map((x,i)=>({k:x.id,h:cardHTML(x,i<2)}));
+    if(!shown.length)parts.push({k:"empty",h:`<div class="empty"><div class="ei">${hid?"👏":"🌴"}</div><b>${hid?"خلصتوا كل فعاليات هاليوم":"ما فيه فعاليات بهاليوم"}</b><p>${hid?"عساها كانت حلوة.":"تقدرون تضيفون من الاقتراحات أو فعالية مخصصة."}</p><button class="chip pri" data-a="tab" data-tab="sug">شوفوا الاقتراحات</button></div>`});
+    patch($("#cards"),parts);
+    setHTML($("#dayfoot"),`<button class="addday" data-a="custom">+ إضافة فعالية مخصصة لهذا اليوم</button>`);
+    if(lastStripSel!==sel){const first=lastStripSel<0;lastStripSel=sel;const p=document.querySelector("#strip .dp.sel");if(p)p.scrollIntoView({inline:"center",block:"nearest",behavior:first?"auto":"smooth"})}
+  }else{
+    lastStripSel=-1;
+    const F=[["all","الكل"],["near","قريب منا"],["beach","شواطئ"],["halal","مطاعم حلال"],["cafe","كافيهات وإطلالات"],["market","أسواق ومغامرات"]];
+    setHTML($("#subnav"),`<div class="chips">${F.map(f=>`<button class="chip${sugFilter===f[0]?" on":""}" data-a="filter" data-f="${f[0]}" aria-pressed="${sugFilter===f[0]}">${f[1]}</button>`).join("")}</div>`);
+    const fl=SG.list.filter(r=>sugFilter==="all"||(sugFilter==="near"?r.near:sugFilter==="market"?(r.s.cat==="market"||r.s.cat==="adventure"):r.s.cat===sugFilter));
+    setHTML($("#sughead"),`<div class="shead"><h2>اقتراحات جديدة</h2><p>أماكن ما رحناها ولا هي بالجدول، مرتبة حسب قربها من ${esc(SG.ref.hs)} ووقت اليوم.</p></div>`);
+    setHTML($("#restore"),SG.restorable.length?`<div class="rbox"><h3>أماكن ألغيتوها تقدرون ترجعونها</h3>${SG.restorable.map(x=>`<div class="rrow">${thumb(x)}<div><b>${esc(x.n)}</b><small>كانت بجدول ${esc(dayShort(x.planDay))} · ألغاها ${esc(x.off.by||"")}</small></div><button class="b sm" data-a="restore" data-id="${esc(x.id)}">رجّعها للجدول</button></div>`).join("")}</div>`:"");
+    const parts=fl.map((r,i)=>({k:"s:"+r.s.id,h:sugHTML(r,i<2)}));
+    if(!fl.length)parts.push({k:"empty",h:`<div class="empty"><div class="ei">✨</div><b>ما فيه اقتراحات بهالتصنيف</b><p>جرّبوا تصنيف ثاني.</p></div>`});
+    patch($("#sugcards"),parts);
+  }
 }
-function op(o){queue.push(o);lsSet("planq",queue);render();clearTimeout(op.t);op.t=setTimeout(sync,500)}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.op==="off")op(["off",b.dataset.id,me]);
-  else if(b.dataset.op==="on")op(["on",b.dataset.id]);
-  else if(b.dataset.op==="del")op(["del",b.dataset.day,b.dataset.id]);
-  else if(b.dataset.addday){openAdd=b.dataset.addday;render()}
-  else if(b.classList.contains("cancel")){openAdd=null;render()}});
-document.addEventListener("submit",e=>{const f=e.target.closest("form.add");if(!f)return;e.preventDefault();
-  const n=f.n.value.trim();if(!n)return;openAdd=null;op(["add",f.dataset.day,{id:"a"+Date.now().toString(36),n,d:f.d.value.trim(),tm:f.tm.value,by:me}])});
+
+// ---- sheets
+function openSheet(kind,ctx){modalOpen={kind,ctx:ctx||{}};drawSheet();const w=$("#sw");w.hidden=false;document.body.classList.add("noscroll");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("open")));
+  setTimeout(()=>{const f=$("#sheetbody [autofocus]");if(f)f.focus()},320)}
+function closeSheet(){if(!modalOpen)return;const w=$("#sw");w.classList.remove("open");modalOpen=null;document.body.classList.remove("noscroll");
+  setTimeout(()=>{if(!modalOpen){w.hidden=true;$("#sheet").style.transform=""}},300);render()}
+const itemById=(v,id)=>allItems(v).find(x=>x.id===id);
+const dayCount=(v,i)=>allItems(v).filter(x=>x.day===DAYS[i].id&&!x.off&&!x.done).length;
+function dayWarn(x,i,tm){const D=DAYS[i],w=[];
+  if(x.days&&!x.days.includes(D.wd))w.push(`هذي تفتح ${x.days.map(d=>WD[d]).join(" و")} بس.`);
+  if(D.morningOnly&&tmin(tm)>720)w.push("آخر يوم لازم نكون بالمطار 12:00.");
+  if(x.slot==="fullday")w.push("هذي رحلة يوم كامل، تأكدوا اليوم فاضي.");
+  return w.join(" ")}
+function dayGrid(v,ctx,act,fromIdx){const N=nowInfo();return `<div class="daygrid">${DAYS.map((d,i)=>{if(i<fromIdx)return "";const n=dayCount(v,i),past=(N.idx>=0&&i<N.idx)||N.after;
+  return `<button class="dopt${i===ctx.d?" sel":""}${past?" past":""}" data-a="${act}" data-i="${i}"><b>${esc(dayShort(d.id))}${i===N.idx?" · اليوم":""}</b><small>${esc(d.hs)} · ${nAct(n)}</small></button>`}).join("")}</div>`}
+function drawSheet(){
+  const m=modalOpen;if(!m)return;const v=view(),c=m.ctx,N=nowInfo();let h="";
+  if(m.kind==="more"){const it=itemById(v,c.id);if(!it){modalOpen=null;closeSheet();return}
+    h=`<div class="sh-head">${thumb(it)}<div><h4>${esc(it.n)}</h4><p class="sh-sub">${esc(dayLong(it.day))}${it.tm?" · "+esc(it.tm):""}</p></div></div>`;
+    if(!it.done&&!it.off)h+=`<button class="rb" data-a="mv-open" data-id="${esc(it.id)}"><span class="ic">📅</span>نقل ليوم آخر</button>`;
+    if(it.mv&&!it.done)h+=`<button class="rb" data-a="unmove" data-id="${esc(it.id)}"><span class="ic">↩️</span>رجّعها لموعدها الأصلي (${esc(dayShort(it.baseDay))}${it.baseTm?" "+esc(it.baseTm):""})</button>`;
+    if(it.done)h+=`<button class="rb" data-a="check" data-id="${esc(it.id)}"><span class="ic">↶</span>إلغاء التشييك (ما رحناها)</button>`;
+    if(it.added)h+=`<button class="rb danger" data-a="del" data-id="${esc(it.id)}"><span class="ic">🗑️</span>حذف من الجدول</button>`;
+    else h+=it.off?`<button class="rb good" data-a="on" data-id="${esc(it.id)}"><span class="ic">♻️</span>استرجاع الفعالية</button>`:`<button class="rb danger" data-a="off" data-id="${esc(it.id)}"><span class="ic">✕</span>إلغاء الفعالية</button>`;
+    h+=`<a class="rb" href="${esc(mapUrl(it))}" target="_blank" rel="noopener"><span class="ic">📍</span>افتح بخرائط Google</a><button class="gbtn full" data-a="close">إغلاق</button>`}
+  else if(m.kind==="move"){const it=itemById(v,c.id);if(!it){modalOpen=null;closeSheet();return}const w=dayWarn(it,c.d,c.tm);
+    h=`<div class="sh-head">${thumb(it)}<div><h4>نقل «${esc(it.n)}»</h4><p class="sh-sub">الحين: ${esc(dayLong(it.day))}${it.tm?" · "+esc(it.tm):""}</p></div></div>
+<span class="lab">اختاروا اليوم</span>${dayGrid(v,c,"mv-day",0)}
+<label class="field"><span>الوقت</span><input type="time" data-k="tm" value="${esc(c.tm)}"></label>${w?`<p class="warn">⚠️ ${esc(w)}</p>`:""}
+<div class="btnrow"><button class="pbtn" data-a="mv-ok">نقل ليوم ${esc(dayShort(DAYS[c.d].id))}</button><button class="gbtn" data-a="close">تراجع</button></div>`}
+  else if(m.kind==="sug"){const s=c.restoreId?itemById(v,c.restoreId):SUG_BY_ID[c.sid];if(!s){modalOpen=null;closeSheet();return}const w=dayWarn(s,c.d,c.tm);
+    const from=N.after?0:Math.max(N.idx,0);
+    h=`<div class="sh-head">${thumb(s)}<div><h4>${c.restoreId?"رجّعوا":"أضيفوا"} «${esc(s.n)}»</h4><p class="sh-sub">${esc(s.area||"")}${s.slot?" · "+esc(SLOT_LABEL[s.slot]):""}</p></div></div>
+<span class="lab">لأي يوم؟</span>${dayGrid(v,c,"sg-day",from)}
+<label class="field"><span>الوقت</span><input type="time" data-k="tm" value="${esc(c.tm)}"></label>${w?`<p class="warn">⚠️ ${esc(w)}</p>`:""}
+<div class="btnrow"><button class="pbtn" data-a="sg-ok">${c.restoreId?"رجّعها":"أضفها"} ليوم ${esc(dayShort(DAYS[c.d].id))}</button><button class="gbtn" data-a="close">تراجع</button></div>`}
+  else if(m.kind==="custom"){
+    h=`<h4>فعالية مخصصة</h4><p class="sh-sub">أي مكان أو خطة تبونها، وتطلع للثاني على طول.</p>
+<label class="field"><span>اسم الفعالية أو المكان</span><input data-k="n" maxlength="80" value="${esc(c.n||"")}" placeholder="مثلاً: مساج تايلندي" autofocus></label>
+<label class="field"><span>وش بنسوي فيها (اختياري)</span><input data-k="desc" maxlength="160" value="${esc(c.desc||"")}"></label>
+<label class="field"><span>الوقت (اختياري)</span><input type="time" data-k="tm" value="${esc(c.tm||"")}"></label>
+<span class="lab">اليوم</span>${dayGrid(v,c,"cu-day",0)}
+<div class="btnrow"><button class="pbtn" data-a="cu-ok">إضافة ليوم ${esc(dayShort(DAYS[c.d].id))}</button><button class="gbtn" data-a="close">تراجع</button></div>`}
+  else if(m.kind==="ro"){
+    const r=computeReorder(v,c,me);c.r=r;
+    const canTomorrow=!N.before&&!N.after&&N.idx<DAYS.length-1;
+    h=`<h4>✨ إعادة ترتيب المتبقي</h4><p class="sh-sub">نرتب اللي باقي بأقل تغيير: نعبّي الأيام اللي فضت، نخفف الأيام الزحمة، ونقرّب الأماكن من الفندق. الأيام اللي مضت واللي رحناها ما تتحرك.</p>
+${canTomorrow?`<div class="seg sm" role="tablist"><button role="tab" aria-selected="${c.scope==="now"}" data-a="ro-scope" data-v="now">من الآن<br><small>باقي اليوم + الأيام الجاية</small></button><button role="tab" aria-selected="${c.scope==="tomorrow"}" data-a="ro-scope" data-v="tomorrow">بدءاً من بكرة<br><small>اليوم يبقى مثل ما هو</small></button></div>`:""}
+<label class="ck"><input type="checkbox" data-a="ro-booked"${c.keepBooked?" checked":""}>خلّ الفعاليات المحجوزة بمكانها (في في، كرنفال ماجيك)</label>`;
+    if(!r)h+=`<p class="calm">الرحلة خلصت، ما فيه شي نرتبه.</p>`;
+    else if(!r.changes.length)h+=`<p class="calm">الجدول المتبقي متوازن ومرتب حالياً ✨</p>`;
+    else h+=`<ul class="diff">${r.changes.map(ch=>`<li>${thumb(ch.x)}<div><b>«${esc(ch.x.n)}»</b><span>${ch.from===ch.to?`← نفس اليوم، الساعة ${esc(ch.tm)} بدل ${esc(ch.ftm||"—")}`:`← من ${esc(dayShort(ch.from))} إلى ${esc(dayShort(ch.to))} (${esc(ch.tm)})`}</span></div><em>${esc(ch.why)}</em></li>`).join("")}</ul>`;
+    if(r&&r.stuck.length)h+=`<p class="warn">ما لقينا مكان أنسب لـ ${r.stuck.map(x=>"«"+esc(x.n)+"»").join("، ")}، فخليناها مثل ما هي.</p>`;
+    h+=`<div class="btnrow"><button class="pbtn" data-a="ro-ok"${r&&r.changes.length?"":" disabled"}>اعتماد الترتيب الجديد</button><button class="gbtn" data-a="close">إغلاق</button></div>`;
+    if(v.prevMoves!=null)h+=`<button class="gbtn full" data-a="ro-undo">↶ تراجع عن آخر ترتيب</button>`}
+  $("#sheetbody").innerHTML=h}
+
+// ---- toast
+let toastT=0,toastFn=null;
+function toast(msg,act,fn){const t=$("#toast");t.innerHTML=`<span>${msg}</span>${act?`<button data-a="toast">${esc(act)}</button>`:""}`;toastFn=fn||null;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),act?6000:3500)}
+function need(){if(can())return true;toast(GH?"اكتبوا اسمكم أول عشان نحفظ تعديلكم.":"افتحوا بكلمة السر أول عشان تعدّلون.");const g=$("#gate");if(!g.hidden)g.scrollIntoView({behavior:"smooth",block:"center"});return false}
+function op(...ops){queue.push(...ops);lsSet(QK,queue);setSync(GH?"pend":syncState);render();checkConflicts();clearTimeout(op.t);op.t=setTimeout(sync,500)}
+function checkConflicts(){pendingRO.forEach(tk=>{if(conflicts.has(tk)){pendingRO.delete(tk);toast("تعدّل الجدول من جوال ثاني قبل ما يوصل ترتيبكم، فما طبقناه. افتحوا «إعادة ترتيب المتبقي» من جديد.")}})}
+
+function doCheck(id){const v=view(),it=itemById(v,id);if(!it||it.off)return;
+  if(it.done){op(["undone",id]);toast("رجّعناها لغير منتهية.");return}
+  const N=nowInfo(),cur=DIDX[it.planDay];let act=cur;if(N.idx>=0&&cur>N.idx)act=N.idx; // early-check rule
+  op(["done",id,me,DAYS[act].id,new Date().toISOString()]);
+  toast(act!==cur?`تمت ✓ انحسبت على ${esc(dayShort(DAYS[act].id))}، وفضى مكانها يوم ${esc(dayShort(it.planDay))}.`:"تمت ✓ رحناها","تراجع",()=>op(["undone",id]))}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,m=modalOpen;
+  const v=()=>view();
+  switch(a){
+    case "close":closeSheet();break;
+    case "toast":{const f=toastFn;toastFn=null;$("#toast").classList.remove("show");if(f)f();break}
+    case "tab":tab=t.dataset.tab;render();window.scrollTo({top:0,behavior:"smooth"});break;
+    case "day":{sel=+t.dataset.i;render();const h=$("#planv").getBoundingClientRect().top+window.scrollY-$("#nav").offsetHeight;if(window.scrollY>h)window.scrollTo({top:h,behavior:"smooth"});break}
+    case "filter":sugFilter=t.dataset.f;render();break;
+    case "hide":ui.hideDone=!ui.hideDone;lsSet("ui",ui);render();break;
+    case "check":if(!need())return;if(m)closeSheet();doCheck(id);break;
+    case "more":openSheet("more",{id});break;
+    case "mv-open":{if(!need())return;const it=itemById(v(),id);if(!it)return;openSheet("move",{id,d:DIDX[it.day],tm:it.tm||TPL[it.slot]||""});break}
+    case "mv-day":case "sg-day":case "cu-day":{m.ctx.d=+t.dataset.i;if(a==="sg-day"&&!m.ctx.tmTouched){const s=m.ctx.restoreId?null:SUG_BY_ID[m.ctx.sid];if(s)m.ctx.tm=TPL[s.slot]}drawSheet();break}
+    case "mv-ok":{const it=itemById(v(),m.ctx.id),c=m.ctx,tg=DAYS[c.d].id,tm=norm(c.tm);closeSheet();if(!it)return;
+      if(tg===it.baseDay&&tm===it.baseTm){if(it.mv)op(["unmove",it.id])}else op(["move",it.id,tg,tm,me]);
+      toast(`انتقلت «${esc(it.n)}» ليوم ${esc(dayShort(tg))}`,"شوفها",()=>{tab="plan";sel=c.d;render()});break}
+    case "unmove":{if(!need())return;closeSheet();op(["unmove",id]);toast("رجعت لموعدها الأصلي.");break}
+    case "off":{if(!need())return;closeSheet();op(["off",id,me]);toast("انلغت الفعالية.","تراجع",()=>op(["on",id]));break}
+    case "on":{if(!need())return;closeSheet();op(["on",id]);toast("رجعت الفعالية للجدول ✓");break}
+    case "del":{if(!need())return;const it=itemById(v(),id);closeSheet();if(!it)return;op(["del",it.baseDay,id]);
+      toast("انحذفت من الجدول.","تراجع",()=>op(["add",it.baseDay,{id:it.id,n:it.n,d:it.d,tm:it.baseTm,by:it.by,...(it.sid?{sid:it.sid}:{})}]));break}
+    case "sug":{if(!need())return;const s=SUG_BY_ID[t.dataset.sid],N=nowInfo();if(!s)return;const from=N.after?0:Math.max(N.idx,0);openSheet("sug",{sid:s.id,d:Math.max(sel,from),tm:TPL[s.slot]});break}
+    case "restore":{if(!need())return;const it=itemById(v(),id),N=nowInfo();if(!it)return;const from=N.after?0:Math.max(N.idx,0),pd=DIDX[it.planDay];openSheet("sug",{restoreId:id,d:pd>=from?pd:from,tm:it.tm,tmTouched:true});break}
+    case "sg-ok":{const c=m.ctx,tg=DAYS[c.d].id,tm=norm(c.tm);closeSheet();
+      if(c.restoreId){const it=itemById(v(),c.restoreId);if(!it)return;const ops=[["on",it.id]];
+        if(tg!==it.planDay||tm!==it.tm){if(tg===it.baseDay&&tm===it.baseTm){if(it.mv)ops.push(["unmove",it.id])}else ops.push(["move",it.id,tg,tm,me])}
+        op(...ops);toast(`رجعت «${esc(it.n)}» ليوم ${esc(dayShort(tg))} ✓`,"شوفها",()=>{tab="plan";sel=c.d;render()})}
+      else{const s=SUG_BY_ID[c.sid];if(!s)return;op(["add",tg,{id:"s"+Date.now().toString(36),n:s.n,d:s.d,tm,by:me,sid:s.id}]);
+        toast(`انضافت «${esc(s.n)}» ليوم ${esc(dayShort(tg))} ✓`,"شوفها",()=>{tab="plan";sel=c.d;render()})}break}
+    case "custom":if(!need())return;openSheet("custom",{d:sel,n:"",desc:"",tm:""});break;
+    case "cu-ok":{const c=m.ctx,n=(c.n||"").trim();if(!n){const f=$("#sheetbody [data-k=n]");if(f){f.focus();f.style.borderColor="var(--no)"}return}
+      const tg=DAYS[c.d].id;closeSheet();op(["add",tg,{id:"a"+Date.now().toString(36),n,d:(c.desc||"").trim(),tm:norm(c.tm),by:me}]);sel=c.d;render();toast(`انضافت «${esc(n)}» ✓`);break}
+    case "ro":if(!need())return;openSheet("ro",{scope:"now",keepBooked:true});break;
+    case "ro-scope":m.ctx.scope=t.dataset.v;drawSheet();break;
+    case "ro-booked":m.ctx.keepBooked=t.checked;drawSheet();break;
+    case "ro-ok":{const r=m.ctx.r;if(!r||!r.changes.length)return;const tk="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);closeSheet();
+      pendingRO.add(tk);op(["reorder",r.newMoves,r.baseRev,me,tk]);toast(`رتبنا ${nAct(r.changes.length)} ✓`,"تراجع",()=>op(["undoReorder",me]));break}
+    case "ro-undo":{if(!need())return;if(m)closeSheet();op(["undoReorder",me]);toast("رجع الجدول مثل ما كان قبل آخر ترتيب.");break}
+  }});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!modalOpen)return;modalOpen.ctx[k]=e.target.value;if(k==="tm"){modalOpen.ctx.tmTouched=true;
+  const w=$("#sheetbody .warn");if(modalOpen.kind!=="custom"){const c=modalOpen.ctx,x=c.restoreId?itemById(view(),c.restoreId):c.sid?SUG_BY_ID[c.sid]:itemById(view(),c.id);const msg=x?dayWarn(x,c.d,c.tm):"";
+    if(w){w.hidden=!msg;w.textContent="⚠️ "+msg}else if(msg){const p=document.createElement("p");p.className="warn";p.textContent="⚠️ "+msg;e.target.closest(".field").after(p)}}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalOpen)closeSheet();if(e.key==="Enter"&&modalOpen&&modalOpen.kind==="custom"&&e.target.dataset&&e.target.dataset.k){e.preventDefault();const b=$("#sheetbody [data-a=cu-ok]");if(b)b.click()}});
+(()=>{const sh=$("#sheet");let y0=null,dy=0;
+  sh.addEventListener("touchstart",e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+  sh.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition="none";sh.style.transform=`translateY(${dy}px)`}},{passive:true});
+  sh.addEventListener("touchend",()=>{if(y0==null)return;sh.style.transition="";if(dy>90)closeSheet();else sh.style.transform="";y0=null})})();
+window.addEventListener("scroll",()=>$("#nav").classList.toggle("scrolled",window.scrollY>60),{passive:true});
+$("#credlist").innerHTML=Object.keys(CRED).map(k=>`<li><a href="${CRED[k][0]}" target="_blank" rel="noopener">${esc(CRED[k][1])}</a> · ${esc(CRED[k][2])}</li>`).join("");
+
 // ---- sync plan.json in the private repo, unlocked with the same password as the trip app
+const SYNC_TXT={local:"عرض فقط",sync:"يحفظ…",ok:"محفوظ",pend:"بانتظار الحفظ",err:"بدون نت · محفوظ بالجوال"};
+function setSync(s){syncState=s;const d=$("#dot");d.className="dot "+s;$("#status").title=SYNC_TXT[s]||""}
+function gate(msg,form){$("#gate").hidden=false;$("#gstatus").innerHTML=msg;$("#pwform").hidden=form!=="pw";$("#meform").hidden=form!=="me"}
 async function vaultCfg(){const h=await (await fetch("vault.html",{cache:"no-store"})).text();
   return {msg:h.match(/"staticryptEncryptedMsgUniqueVariableName":"([0-9a-f]+)"/)[1],salt:h.match(/"staticryptSaltUniqueVariableName":"([0-9a-f]+)"/)[1]}}
 async function tryUnlock(hashed,cfg){const r=await SC.decode(cfg.msg,hashed,cfg.salt);if(!r.success)return false;
   const g=k=>(r.decoded.match(new RegExp(k+':"([^"]+)"'))||[])[1];GH={owner:g("owner"),repo:g("repo"),token:g("token")};return !!GH.token}
-const api=()=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/plan.json`;
+const api=()=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${PLAN_FILE}`;
 const hdr=()=>({Authorization:"Bearer "+GH.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
 async function pull(){const r=await fetch(api()+"?t="+Date.now(),{headers:hdr(),cache:"no-store"});
   if(r.status===404){plan={off:{},added:{}};sha=null;return} if(!r.ok)throw 0; const j=await r.json();sha=j.sha;plan=JSON.parse(b64d(j.content))}
 async function push(){for(let a=0;a<4;a++){const body={message:"تعديل الجدول من "+me,content:b64e(JSON.stringify(view(),null,1))};if(sha)body.sha=sha;
   const r=await fetch(api(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
-  if(r.ok){sha=(await r.json()).content.sha;plan=view();queue=[];return} if(r.status===409||r.status===422){await pull();continue} throw 0}}
-async function sync(){if(!GH||syncing)return;syncing=true;
-  try{await pull();if(queue.length)await push();lsSet("plan",plan);lsSet("planq",queue);gs(`أهلًا ${esc(me)}. اضغطي <b>إلغاء</b> عند أي فعالية، أو <b>+ إضافة فعالية</b> تحت أي يوم. التعديل يوصل على طول.`)}
-  catch(e){gs("ما وصلنا للحفظ الحين. تعديلك محفوظ في الجهاز وبيوصل لما يرجع النت.")}
-  finally{syncing=false;if(!openAdd)render()}}
-function ready(){const mf=document.getElementById("meform");
-  if(!me){gs("وش اسمك؟ يطلع جنب تعديلاتك.");mf.hidden=false;mf.onsubmit=e=>{e.preventDefault();const v=document.getElementById("mename").value.trim();if(!v)return;me=v;lsSet("me",me);mf.hidden=true;ready()};return}
-  render();sync();setInterval(()=>{if(document.visibilityState==="visible"&&!openAdd)sync()},20000);
+  if(r.ok){sha=(await r.json()).content.sha;plan=view();queue=[];return} if(r.status===409||r.status===422){await pull();continue} throw 0}throw 0}
+async function sync(){if(!GH||syncing)return;syncing=true;setSync("sync");
+  try{await pull();if(queue.length)await push();lsSet(PK,plan);lsSet(QK,queue);setSync(queue.length?"pend":"ok");if(!queue.length)pendingRO.forEach(tk=>{if(!conflicts.has(tk))pendingRO.delete(tk)})}
+  catch(e){setSync("err")}
+  finally{syncing=false;checkConflicts();if(!modalOpen&&!openAdd)render()}}
+function ready(){const mf=$("#meform");
+  if(!me){gate("وش اسمك؟ يطلع جنب تعديلاتك.","me");mf.onsubmit=e=>{e.preventDefault();const v=$("#mename").value.trim();if(!v)return;me=v;lsSet("me",me);mf.hidden=true;ready()};return}
+  $("#gate").hidden=true;lastSig="";render();if(started)return;started=true;sync();
+  setInterval(()=>{if(document.visibilityState==="visible"&&!modalOpen&&!openAdd)sync()},20000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sync()})}
-(async()=>{render();
+setInterval(()=>{if(!modalOpen&&!openAdd)render()},60000); // Phuket clock ticks (today pill, history cut-off)
+(async()=>{setSync("local");render(true);
   try{const cfg=await vaultCfg();let h=null;try{const exp=localStorage.getItem("staticrypt_expiration");h=localStorage.getItem("staticrypt_passphrase");if(exp&&Date.now()>+exp)h=null}catch(e){}
     if(h&&await tryUnlock(h,cfg))return ready();
-    gs("عشان تعدلين، اكتبي كلمة السر مرة وحدة. هي نفس كلمة سر التطبيق.");const f=document.getElementById("pwform");f.hidden=false;
-    f.onsubmit=async e=>{e.preventDefault();gs("جاري الفتح…");const hp=await SC.cryptoEngine.hashPassword(document.getElementById("pw").value,cfg.salt);
-      if(await tryUnlock(hp,cfg)){try{localStorage.setItem("staticrypt_passphrase",hp);localStorage.setItem("staticrypt_expiration",String(Date.now()+60*864e5))}catch(e){}f.hidden=true;ready()}else gs("كلمة السر غلط. جربي مرة ثانية.")}}
-  catch(e){gs("الجدول شغال، بس التعديل ما يشتغل الحين. جربي بعدين.")}})();
+    gate("عشان تعدّلون، اكتبوا كلمة السر مرة وحدة. هي نفس كلمة سر التطبيق.","pw");const f=$("#pwform");
+    f.onsubmit=async e=>{e.preventDefault();gate("جاري الفتح…","pw");const hp=await SC.cryptoEngine.hashPassword($("#pw").value,cfg.salt);
+      if(await tryUnlock(hp,cfg)){try{localStorage.setItem("staticrypt_passphrase",hp);localStorage.setItem("staticrypt_expiration",String(Date.now()+60*864e5))}catch(e){}f.hidden=true;ready()}else gate("كلمة السر غلط. جربوا مرة ثانية.","pw")}}
+  catch(e){gate("الجدول شغال، بس التعديل ما يشتغل الحين. جربوا بعدين.","")}})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body></html>

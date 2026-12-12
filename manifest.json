@@ -1,13 +1,13 @@
 {
- "name": "رحلة بوكيت",
- "short_name": "بوكيت",
+ "name": "رحلتنا · بوكيت",
+ "short_name": "رحلتنا",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "dir": "rtl",
  "lang": "ar",
- "background_color": "#F2F5F3",
- "theme_color": "#0B7566",
+ "background_color": "#F3F5F8",
+ "theme_color": "#0E2A47",
  "icons": [
   {
    "src": "icon-192.png",
